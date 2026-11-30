@@ -69,71 +69,144 @@
     #intro {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: radial-gradient(circle at 50% 45%, #2b2316, #0f1318 52%, #06080b 100%);
+      z-index: 9999;
+      opacity: 1;
+      background-color: #07080b;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(217, 179, 109, 0.16) 0%, #16120c 28%, #0c0e12 60%, #07080b 100%);
       display: grid;
       place-items: center;
       padding: 20px;
-      transition: opacity 0.45s ease;
+      transition: none;
     }
 
-    .intro { text-align: center; max-width: 420px; }
+    body.intro-active > header,
+    body.intro-active > main,
+    body.intro-active > footer {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
     .lion {
-      width: 196px;
-      height: 196px;
-      border: 1.5px solid #a68449;
+      width: 164px;
+      height: 164px;
+      border: 1.5px solid rgba(176, 142, 82, 0.42);
       border-radius: 50%;
-      background: radial-gradient(circle, #382e1d, #0f1419 72%);
+      background: radial-gradient(circle at 50% 35%, #242322, #11151c 74%);
       display: grid;
       place-items: center;
       margin: 0 auto;
-      box-shadow: 0 0 90px rgba(217, 179, 109, 0.22);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative;
+      box-shadow:
+        0 0 0 8px rgba(217, 179, 109, 0.04),
+        0 20px 55px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 232, 180, 0.14);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
     }
 
-    .lion:hover {
+    .lion:hover,
+    .lion:focus-visible {
       transform: scale(1.06);
       border-color: var(--gold-bright);
-      box-shadow: 0 0 115px rgba(217, 179, 109, 0.45);
+      box-shadow:
+        0 0 0 10px rgba(217, 179, 109, 0.09),
+        0 0 70px rgba(217, 179, 109, 0.32),
+        inset 0 1px 2px rgba(255, 238, 195, 0.25);
     }
 
     .lion svg {
-      width: 116px;
-      height: 116px;
-      stroke: #efd9a8;
-      fill: none;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 84px;
+      height: 84px;
+      overflow: visible;
+      filter: drop-shadow(0 4px 12px rgba(217, 179, 109, 0.22));
+    }
+
+    /* Gözlerin kapalı -> açık geçişi */
+    .lion .eyes-closed {
+      opacity: 1;
+      transition: opacity 0.22s ease, transform 0.25s ease;
+    }
+
+    .lion .eyes-open {
+      opacity: 0;
+      transform: scaleY(0.25);
+      transform-origin: 50px 58px;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lion:hover .eyes-closed,
+    .lion:focus-visible .eyes-closed {
+      opacity: 0;
+    }
+
+    .lion:hover .eyes-open,
+    .lion:focus-visible .eyes-open {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .lion .crown-group {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lion:hover .crown-group,
+    .lion:focus-visible .crown-group {
+      transform: translateY(-2px);
     }
 
     .intro h1 {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 11px;
-      font-size: 32px;
-      margin: 24px 0 4px 11px;
-      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 8px;
+      font-size: 26px;
+      margin: 26px 0 10px 8px;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 18px rgba(217, 179, 109, 0.22);
+    }
+
+    .intro .intro-sub {
+      color: #a9b4c0;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      margin: 0 0 8px;
     }
 
     .intro small {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 11px;
+      color: #6b7683;
+      letter-spacing: 3.5px;
+      font-size: 10px;
       font-weight: 600;
       display: block;
     }
 
-    .intro p {
-      font-size: 11px;
-      color: #9aa5b1;
-      letter-spacing: 2.5px;
-      margin-top: 32px;
-      padding: 9px 18px;
-      border: 1px solid rgba(217, 179, 109, 0.3);
+    .intro .intro-cta {
+      margin-top: 24px;
+      padding: 11px 24px;
+      border: 1px solid rgba(217, 179, 109, 0.32);
       border-radius: 999px;
-      display: inline-block;
-      background: rgba(217, 179, 109, 0.06);
+      background: rgba(18, 22, 29, 0.85);
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .intro .intro-cta:hover {
+      border-color: var(--gold-bright);
+      background: rgba(217, 179, 109, 0.12);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(217, 179, 109, 0.16);
     }
 
     /* ÜST BAŞLIK & NAVİGASYON */
@@ -1108,17 +1181,66 @@
     <div class="intro">
       <button class="lion" id="enter" aria-label="Lionsway'e gir">
         <svg viewBox="0 0 100 100">
-          <path d="M50 6 65 15 82 17 85 35 94 50 83 65 80 83 63 85 50 95 37 85 20 83 17 65 6 50 15 35 18 17 35 15Z" />
-          <path d="M30 35 40 27 50 33 60 27 70 35 67 52 58 61 50 64 42 61 33 52Z" />
-          <path d="M35 43 44 46M65 43 56 46" />
-          <path d="M45 55 50 51 55 55" />
-          <path d="M36 69 50 75 64 69" />
-          <path d="M50 15V25M25 26L33 31M75 26L67 31" />
+          <defs>
+            <linearGradient id="lionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e2ad" />
+              <stop offset="55%" stop-color="#d9b36d" />
+              <stop offset="100%" stop-color="#a8813e" />
+            </linearGradient>
+          </defs>
+
+          <!-- Taç -->
+          <g class="crown-group">
+            <path d="M35 28 L32 16 L43 22 L50 12 L57 22 L68 16 L65 28 Z" fill="url(#lionGold)" stroke="#1b160e" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="32" cy="14" r="1.8" fill="#f7e2ad" />
+            <circle cx="50" cy="10" r="2.1" fill="#f7e2ad" />
+            <circle cx="68" cy="14" r="1.8" fill="#f7e2ad" />
+          </g>
+
+          <!-- Yele -->
+          <path d="M50 31 L58 34 L67 33 L71 41 L78 46 L76 55 L80 63 L73 69 L72 78 L63 80 L57 87 L50 84 L43 87 L37 80 L28 78 L27 69 L20 63 L24 55 L22 46 L29 41 L33 33 L42 34 Z"
+                fill="url(#lionGold)" stroke="#1b160e" stroke-width="1.4" stroke-linejoin="round" />
+
+          <!-- Yüz Konturu -->
+          <path d="M35 48 C35 40, 65 40, 65 48 C66 57, 62 67, 50 71 C38 67, 34 57, 35 48 Z"
+                fill="#e5c37e" stroke="#241c11" stroke-width="1.5" />
+
+          <!-- Kulaklar -->
+          <path d="M35 46 C31 42, 34 37, 39 41" fill="#d9b36d" stroke="#241c11" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M65 46 C69 42, 66 37, 61 41" fill="#d9b36d" stroke="#241c11" stroke-width="1.4" stroke-linecap="round" />
+
+          <!-- Kaşlar -->
+          <path d="M39 51 Q43 49 46 51" fill="none" stroke="#241c11" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M61 51 Q57 49 54 51" fill="none" stroke="#241c11" stroke-width="1.4" stroke-linecap="round" />
+
+          <!-- Kapalı Gözler (Varsayılan) -->
+          <g class="eyes-closed" stroke="#241c11" stroke-width="1.5" fill="none" stroke-linecap="round">
+            <path d="M39 56 Q43 60 47 56" />
+            <path d="M41 58.5 L40 60.5 M43 59 L43 61.2 M45 58.5 L46 60.5" stroke-width="1.1" />
+            <path d="M53 56 Q57 60 61 56" />
+            <path d="M55 58.5 L54 60.5 M57 59 L57 61.2 M59 58.5 L60 60.5" stroke-width="1.1" />
+          </g>
+
+          <!-- Açık Gözler (Mouse Üzerine Gelince) -->
+          <g class="eyes-open">
+            <ellipse cx="43" cy="56.5" rx="4" ry="2.7" fill="#18140e" />
+            <circle cx="43" cy="56.5" r="1.7" fill="#ffdf8e" />
+            <circle cx="43.8" cy="55.7" r="0.65" fill="#ffffff" />
+
+            <ellipse cx="57" cy="56.5" rx="4" ry="2.7" fill="#18140e" />
+            <circle cx="57" cy="56.5" r="1.7" fill="#ffdf8e" />
+            <circle cx="57.8" cy="55.7" r="0.65" fill="#ffffff" />
+          </g>
+
+          <!-- Burun & Ağız -->
+          <path d="M47.5 62 L52.5 62 L50 65 Z" fill="#241c11" />
+          <path d="M50 65 L50 67.5 M46.5 68 Q50 70 53.5 68" fill="none" stroke="#241c11" stroke-width="1.4" stroke-linecap="round" />
         </svg>
       </button>
       <h1>LIONSWAY</h1>
-      <small>THE PATH OF INTELLIGENCE</small>
-      <p>ASLANA TIKLA · ANALİZ DÜNYASINA GİR</p>
+      <p class="intro-sub">Dixon-Coles olasılık modeli, son form çarpanı ve Sofascore veri laboratuvarı.</p>
+      <small>FOOTBALL INTELLIGENCE LAB</small>
+      <div class="intro-cta" aria-hidden="true">ASLANA DOKUN VE ANALİZ DÜNYASINA GEÇ →</div>
     </div>
   </div>
 
@@ -1915,18 +2037,19 @@
       if (pageId === 'data') renderTable();
     }
 
-    document.getElementById('enter').addEventListener('click', () => {
+    function enterAppFromLion() {
       const intro = document.getElementById('intro');
-      intro.style.opacity = '0';
-      setTimeout(() => {
-        intro.classList.add('hide');
-        const mainEl = document.querySelector('main');
-        mainEl.classList.remove('stage-enter');
-        void mainEl.offsetWidth;
-        mainEl.classList.add('stage-enter');
-      }, 450);
+      const mainEl = document.querySelector('main');
+      document.body.classList.remove('intro-active');
+      intro.classList.add('hide');
       renderHome();
-    });
+      mainEl.classList.remove('stage-enter');
+      void mainEl.offsetWidth;
+      mainEl.classList.add('stage-enter');
+    }
+
+    document.body.classList.add('intro-active');
+    document.getElementById('enter').addEventListener('click', enterAppFromLion);
 
     document.getElementById('brand').addEventListener('click', () => showPage('home'));
     document.querySelectorAll('nav button').forEach(btn => {
@@ -2255,39 +2378,135 @@
 
     function parseSofascoreText(rawText) {
       const out = {};
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsePair = (str) => {
-        const m = str.match(/(-?\d+(?:[.,]\d+)?)\s*[:\-–—\s]+\s*(-?\d+(?:[.,]\d+)?)/);
+      if (!rawText || !rawText.trim()) return out;
+
+      // Metni normalize et: tabları boşluğa çevir, satırları temizle
+      const lines = rawText
+        .replace(/\t+/g, ' ')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      // Tek bir satırdaki veya verilen metindeki sayıyı çıkarır (ör: "%58", "58%", "2.14", "2,14", "4 (12)")
+      const extractSingleNumber = (str) => {
+        if (!str) return null;
+        // İlk parantez içi hariç ana sayıyı bul (ör: pas yüzdelerinde "85% (340/400)" -> 85)
+        const clean = str.replace(/\([^)]*\)/g, '').trim();
+        const m = clean.match(/^%?(-?\d+(?:[.,]\d+)?)%?$/);
         if (!m) return null;
-        return { h: Number(m[1].replace(',', '.')), a: Number(m[2].replace(',', '.')) };
+        return Number(m[1].replace(',', '.'));
+      };
+
+      // Satır içinden iki sayı çıkarır (ör: "58% 42%", "1.45 - 0.89", "14   9", "62% Topa sahip olma 38%")
+      const extractPairFromString = (str) => {
+        if (!str) return null;
+        const clean = str.replace(/\([^)]*\)/g, ' ');
+        const nums = clean.match(/-?\d+(?:[.,]\d+)?/g);
+        if (!nums || nums.length < 2) return null;
+        return {
+          h: Number(nums[0].replace(',', '.')),
+          a: Number(nums[nums.length - 1].replace(',', '.'))
+        };
+      };
+
+      // Etiket eşleştirme sözlüğü (hem Türkçe hem İngilizce Sofascore terimleri; spesifik olanlar üstte)
+      const STAT_RULES = [
+        { key: 'xgot', patterns: ['xgot', 'isabetli şut xg', 'isabetli şutların beklenen gol', 'expected goals on target'] },
+        { key: 'xg', patterns: ['beklenen gol', 'gol beklentisi', 'expected goals', 'xg'] },
+        { key: 'poss', patterns: ['topa sahip', 'topla oynama', 'ball possession', 'possession'] },
+        { key: 'bigChances', patterns: ['büyük şans', 'net gol pozisyonu', 'big chances', 'big chance'] },
+        { key: 'boxShots', patterns: ['ceza sahası içi', 'ceza sahasından şut', 'shots inside box'] },
+        { key: 'boxEntries', patterns: ['ceza sahasına gir', 'son üçüncü', 'son 3. bölge', 'final third', 'box entries', 'touches in penalty'] },
+        { key: 'sot', patterns: ['isabetli şut', 'kaleyi bulan şut', 'shots on target'] },
+        { key: 'shots', patterns: ['toplam şut', 'total shots', 'şutlar'] },
+        { key: 'corners', patterns: ['korner', 'köşe vuruşu', 'corner kicks', 'corners'] },
+        { key: 'yellow', patterns: ['sarı kart', 'yellow cards', 'yellow card'] },
+        { key: 'red', patterns: ['kırmızı kart', 'red cards', 'red card'] }
+      ];
+
+      const matchStatKey = (text) => {
+        const low = text.toLocaleLowerCase('tr-TR').replace(/[0-9%.,:\-–—()]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!low || low.length < 2) return null;
+        for (const rule of STAT_RULES) {
+          for (const pat of rule.patterns) {
+            if (pat === 'xg') {
+              // "xg" kelimesinin "xgot" ile karışmaması için tam kelime kontrolü
+              if (/\bxg\b/.test(low)) return rule.key;
+            } else if (low.includes(pat)) {
+              return rule.key;
+            }
+          }
+        }
+        return null;
       };
 
       for (let i = 0; i < lines.length; i++) {
-        const low = lines[i].toLowerCase();
-        const next = lines[i + 1] || '';
-        const pair = parsePair(lines[i]) || parsePair(next);
-        if (!pair) continue;
+        const line = lines[i];
+        const key = matchStatKey(line);
+        if (!key) continue;
 
-        if (low.includes('topa sahip') || low.includes('possession')) out.poss = pair;
-        else if (low.includes('beklenen gol') || low === 'xg') out.xg = pair;
-        else if (low.includes('xgot')) out.xgot = pair;
-        else if (low.includes('büyük şans') || low.includes('big chance')) out.bigChances = pair;
-        else if (low.includes('toplam şut') || low.includes('total shot')) out.shots = pair;
-        else if (low.includes('isabetli şut') || low.includes('shots on target')) out.sot = pair;
-        else if (low.includes('ceza sahası içi') || low.includes('shots inside box')) out.boxShots = pair;
-        else if (low.includes('ceza sahasına gir') || low.includes('final third') || low.includes('box entries')) out.boxEntries = pair;
-        else if (low.includes('korner') || low.includes('corner')) out.corners = pair;
-        else if (low.includes('sarı kart') || low.includes('yellow card')) out.yellow = pair;
-        else if (low.includes('kırmızı kart') || low.includes('red card')) out.red = pair;
+        let pair = null;
+
+        // Durum 1: Aynı satırda hem ev sahibi hem deplasman sayısı var (ör: "58% Topa sahip olma 42%" veya "Topa sahip olma 58% - 42%")
+        pair = extractPairFromString(line);
+
+        // Durum 2: Sofascore mobil/web kopyalama düzeni: Üst satır Ev Sahibi, mevcut satır Etiket, alt satır Deplasman
+        if (!pair && i > 0 && i + 1 < lines.length) {
+          const prevNum = extractSingleNumber(lines[i - 1]);
+          const nextNum = extractSingleNumber(lines[i + 1]);
+          if (prevNum !== null && nextNum !== null) {
+            pair = { h: prevNum, a: nextNum };
+          }
+        }
+
+        // Durum 3: Etiket üstte, altında iki sayı yan yana (ör: "Toplam şut" \n "14 9")
+        if (!pair && i + 1 < lines.length) {
+          pair = extractPairFromString(lines[i + 1]);
+        }
+
+        // Durum 4: Etiket üstte, altında 2 ayrı satırda sayılar (ör: "Toplam şut" \n "14" \n "9")
+        if (!pair && i + 2 < lines.length) {
+          const n1 = extractSingleNumber(lines[i + 1]);
+          const n2 = extractSingleNumber(lines[i + 2]);
+          if (n1 !== null && n2 !== null) {
+            pair = { h: n1, a: n2 };
+          }
+        }
+
+        // Durum 5: İki sayı üstte ayrı satırlarda, etiket altta (ör: "14" \n "9" \n "Toplam şut")
+        if (!pair && i >= 2) {
+          const n1 = extractSingleNumber(lines[i - 2]);
+          const n2 = extractSingleNumber(lines[i - 1]);
+          if (n1 !== null && n2 !== null) {
+            pair = { h: n1, a: n2 };
+          }
+        }
+
+        if (pair && !out[key]) {
+          out[key] = pair;
+        }
       }
 
-      const ftMatch = rawText.match(/(?:MS|FT|Maç Sonu)[:\s-]*(\d+)\s*[-–:]\s*(\d+)/i);
+      // Maç Sonu (MS / FT) skoru yakalama
+      const ftMatch = rawText.match(/(?:MS|FT|Maç Sonu|Tamamlandı|Bitti)[:\s-]*(\d+)\s*[-–:]\s*(\d+)/i);
       if (ftMatch) {
         out.hg = Number(ftMatch[1]);
         out.ag = Number(ftMatch[2]);
+      } else {
+        // Metnin en başında tek başına duran "2 - 1" veya "2:1" skoru varsa yakala
+        for (let i = 0; i < Math.min(lines.length, 6); i++) {
+          const standaloneScore = lines[i].match(/^(\d{1,2})\s*[-–:]\s*(\d{1,2})$/);
+          if (standaloneScore) {
+            out.hg = Number(standaloneScore[1]);
+            out.ag = Number(standaloneScore[2]);
+            break;
+          }
+        }
       }
 
-      const htMatch = rawText.match(/(?:İY|HT|İlk Yarı)[:\s-]*(\d+)\s*[-–:]\s*(\d+)/i);
+      // İlk Yarı (İY / HT) skoru yakalama (ör: "İY 1 - 0", "(1 - 0)", "İlk Yarı: 1-0")
+      const htMatch = rawText.match(/(?:İY|HT|İlk Yarı|1\.\s*Yarı)[:\s-]*(\d+)\s*[-–:]\s*(\d+)/i)
+        || rawText.match(/\((\d+)\s*[-–:]\s*(\d+)\)/);
       if (htMatch) {
         out.htHg = Number(htMatch[1]);
         out.htAg = Number(htMatch[2]);
@@ -2317,10 +2536,14 @@
         </div>
 
         <div style="margin-bottom:14px;">
-          <div style="font-size:11px; color:var(--gold); font-weight:700; margin-bottom:6px;">SOFASCORE AKILLI YAPIŞTIR (İSTEĞE BAĞLI)</div>
-          <textarea id="smartPasteInput" class="smart-paste-box mono" placeholder="İstersen Sofascore istatistik metnini yapıştırabilir veya doğrudan aşağıdaki kutulara manuel veri girebilirsin..."></textarea>
-          <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-            <button class="week-btn mono" id="applySmartPasteBtn" style="border-color:var(--gold); color:var(--gold-bright);">METNİ OTOMATİK AYRIŞTIR &amp; DOLDUR</button>
+          <div style="font-size:11px; color:var(--gold); font-weight:700; margin-bottom:6px;">SOFASCORE AKILLI YAPIŞTIR (OTOMATİK AYRIŞTIRMA)</div>
+          <textarea id="smartPasteInput" class="smart-paste-box mono" placeholder="Sofascore maç istatistikleri sayfasını kopyalayıp buraya yapıştır (yapıştırdığın anda kutular otomatik dolar)..."></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <span class="mono" style="font-size:10px; color:var(--muted);">Alt alta veya yan yana kopyalanan tüm Sofascore formatlarını tanır.</span>
+            <div style="display:flex; gap:8px;">
+              <button class="week-btn mono" id="clearSmartPasteBtn" type="button">TEMİZLE</button>
+              <button class="week-btn mono" id="applySmartPasteBtn" type="button" style="border-color:var(--gold); color:var(--gold-bright);">METNİ AYRIŞTIR &amp; DOLDUR</button>
+            </div>
           </div>
         </div>
 
@@ -2332,7 +2555,7 @@
             <div class="stat-input-row"><input type="number" inputmode="numeric" id="inHPoss" min="10" max="90" value="${st.hPoss ?? 50}" /><span>TOPLA OYNAMA %</span><input type="number" inputmode="numeric" id="inAPoss" min="10" max="90" value="${st.aPoss ?? 50}" /></div>
             <div class="stat-input-row"><input type="number" inputmode="decimal" step="0.01" id="inHXg" value="${autoHXg}" /><span>GOL BEKLENTİSİ (xG)</span><input type="number" inputmode="decimal" step="0.01" id="inAXg" value="${autoAXg}" /></div>
             <div class="stat-input-row"><input type="number" inputmode="decimal" step="0.01" id="inHXgot" value="${st.hXgot ?? 0}" /><span>İSABETLİ ŞUT xG (xGOT)</span><input type="number" inputmode="decimal" step="0.01" id="inAXgot" value="${st.aXgot ?? 0}" /></div>
-            <div class="stat-input-row"><input type="number" inputmode="numeric" min="0" id="inHBig" value="${st.hBigChances ?? 0}" /><span>BÜYÜK ŞANS</span><input type="number" inputmode="numeric" id="inABig" value="${st.aBigChances ?? 0}" /></div>
+            <div class="stat-input-row"><input type="number" inputmode="numeric" min="0" id="inHBig" value="${st.hBigChances ?? 0}" /><span>BÜYÜK ŞANS</span><input type="number" inputmode="numeric" min="0" id="inABig" value="${st.aBigChances ?? 0}" /></div>
           </div>
 
           <div class="control-box">
@@ -2372,25 +2595,97 @@
         document.getElementById(id).addEventListener('change', recalcInputs);
       });
 
-      document.getElementById('applySmartPasteBtn').addEventListener('click', () => {
-        const parsed = parseSofascoreText(document.getElementById('smartPasteInput').value || '');
-        if (parsed.hg !== undefined) document.getElementById('inHg').value = parsed.hg;
-        if (parsed.ag !== undefined) document.getElementById('inAg').value = parsed.ag;
-        if (parsed.htHg !== undefined) document.getElementById('inHtHg').value = parsed.htHg;
-        if (parsed.htAg !== undefined) document.getElementById('inHtAg').value = parsed.htAg;
-        if (parsed.poss) { document.getElementById('inHPoss').value = parsed.poss.h; document.getElementById('inAPoss').value = parsed.poss.a; }
-        if (parsed.xg) { document.getElementById('inHXg').value = parsed.xg.h; document.getElementById('inAXg').value = parsed.xg.a; }
-        if (parsed.xgot) { document.getElementById('inHXgot').value = parsed.xgot.h; document.getElementById('inAXgot').value = parsed.xgot.a; }
-        if (parsed.bigChances) { document.getElementById('inHBig').value = parsed.bigChances.h; document.getElementById('inABig').value = parsed.bigChances.a; }
-        if (parsed.shots) { document.getElementById('inHShots').value = parsed.shots.h; document.getElementById('inAShots').value = parsed.shots.a; }
-        if (parsed.sot) { document.getElementById('inHSot').value = parsed.sot.h; document.getElementById('inASot').value = parsed.sot.a; }
-        if (parsed.boxShots) { document.getElementById('inHBoxShots').value = parsed.boxShots.h; document.getElementById('inABoxShots').value = parsed.boxShots.a; }
-        if (parsed.boxEntries) { document.getElementById('inHBoxEnt').value = parsed.boxEntries.h; document.getElementById('inABoxEnt').value = parsed.boxEntries.a; }
-        if (parsed.corners) { document.getElementById('inHCorners').value = parsed.corners.h; document.getElementById('inACorners').value = parsed.corners.a; }
-        if (parsed.yellow) { document.getElementById('inHYellow').value = parsed.yellow.h; document.getElementById('inAYellow').value = parsed.yellow.a; }
-        if (parsed.red) { document.getElementById('inHRed').value = parsed.red.h; document.getElementById('inARed').value = parsed.red.a; }
+      const runSmartPaste = () => {
+        const raw = document.getElementById('smartPasteInput').value || '';
+        const parsed = parseSofascoreText(raw);
+        const foundLabels = [];
 
-        document.getElementById('matchResultFeedback').innerHTML = `<div class="toast-msg mono">İstatistikler kutulara aktarıldı. "SONUCU KAYDET" butonuna basabilirsin.</div>`;
+        if (parsed.hg !== undefined && parsed.ag !== undefined) {
+          document.getElementById('inHg').value = parsed.hg;
+          document.getElementById('inAg').value = parsed.ag;
+          foundLabels.push(`MS Skor (${parsed.hg}-${parsed.ag})`);
+        }
+        if (parsed.htHg !== undefined && parsed.htAg !== undefined) {
+          document.getElementById('inHtHg').value = parsed.htHg;
+          document.getElementById('inHtAg').value = parsed.htAg;
+          foundLabels.push(`İY Skor (${parsed.htHg}-${parsed.htAg})`);
+        }
+        if (parsed.poss) {
+          document.getElementById('inHPoss').value = parsed.poss.h;
+          document.getElementById('inAPoss').value = parsed.poss.a;
+          foundLabels.push('Topla Oynama');
+        }
+        if (parsed.xg) {
+          document.getElementById('inHXg').value = parsed.xg.h;
+          document.getElementById('inAXg').value = parsed.xg.a;
+          foundLabels.push('xG');
+        }
+        if (parsed.xgot) {
+          document.getElementById('inHXgot').value = parsed.xgot.h;
+          document.getElementById('inAXgot').value = parsed.xgot.a;
+          foundLabels.push('xGOT');
+        }
+        if (parsed.bigChances) {
+          document.getElementById('inHBig').value = parsed.bigChances.h;
+          document.getElementById('inABig').value = parsed.bigChances.a;
+          foundLabels.push('Büyük Şans');
+        }
+        if (parsed.shots) {
+          document.getElementById('inHShots').value = parsed.shots.h;
+          document.getElementById('inAShots').value = parsed.shots.a;
+          foundLabels.push('Toplam Şut');
+        }
+        if (parsed.sot) {
+          document.getElementById('inHSot').value = parsed.sot.h;
+          document.getElementById('inASot').value = parsed.sot.a;
+          foundLabels.push('İsabetli Şut');
+        }
+        if (parsed.boxShots) {
+          document.getElementById('inHBoxShots').value = parsed.boxShots.h;
+          document.getElementById('inABoxShots').value = parsed.boxShots.a;
+          foundLabels.push('Ceza Sahası İçi Şut');
+        }
+        if (parsed.boxEntries) {
+          document.getElementById('inHBoxEnt').value = parsed.boxEntries.h;
+          document.getElementById('inABoxEnt').value = parsed.boxEntries.a;
+          foundLabels.push('Ceza Sahasına Girme');
+        }
+        if (parsed.corners) {
+          document.getElementById('inHCorners').value = parsed.corners.h;
+          document.getElementById('inACorners').value = parsed.corners.a;
+          foundLabels.push('Korner');
+        }
+        if (parsed.yellow) {
+          document.getElementById('inHYellow').value = parsed.yellow.h;
+          document.getElementById('inAYellow').value = parsed.yellow.a;
+          foundLabels.push('Sarı Kart');
+        }
+        if (parsed.red) {
+          document.getElementById('inHRed').value = parsed.red.h;
+          document.getElementById('inARed').value = parsed.red.a;
+          foundLabels.push('Kırmızı Kart');
+        }
+
+        // Eğer metinde xG yoksa ama şutlar ayrıştırıldıysa xG'yi otomatik hesapla
+        if (!parsed.xg && (parsed.shots || parsed.sot || parsed.bigChances)) {
+          recalcInputs();
+        }
+
+        const feedbackEl = document.getElementById('matchResultFeedback');
+        if (foundLabels.length > 0) {
+          feedbackEl.innerHTML = `<div class="toast-msg mono">${foundLabels.length} istatistik alanı otomatik dolduruldu (${foundLabels.join(', ')}). Kontrol edip "SONUCU KAYDET" butonuna basabilirsin.</div>`;
+        } else {
+          feedbackEl.innerHTML = `<div class="toast-msg mono" style="color:var(--red); border-color:rgba(224,108,117,0.4); background:rgba(224,108,117,0.1);">Metin içinde tanınabilir Sofascore istatistik satırı bulunamadı. Lütfen istatistik sekmesindeki verileri kopyalayıp yapıştır.</div>`;
+        }
+      };
+
+      document.getElementById('applySmartPasteBtn').addEventListener('click', runSmartPaste);
+      document.getElementById('smartPasteInput').addEventListener('paste', () => {
+        setTimeout(runSmartPaste, 30);
+      });
+      document.getElementById('clearSmartPasteBtn').addEventListener('click', () => {
+        document.getElementById('smartPasteInput').value = '';
+        document.getElementById('matchResultFeedback').innerHTML = '';
       });
 
       document.getElementById('saveMatchResultBtn').addEventListener('click', () => {
