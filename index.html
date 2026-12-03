@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIONSWAY — Football Intelligence Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>LIONSWAY Mobil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
@@ -1100,6 +1105,207 @@
       .f-action {
         display: none;
       }
+    }
+
+    /* =========================================================================
+       7. MOBİL SÜRÜM (telefon) — yalnızca CSS, mantık ve veri değişmedi
+       ========================================================================= */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    button, .league-card, .fixture-row, .brand-box, .lion-trigger { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    @media (hover: none) {
+      .league-card:hover, .lion-trigger:hover, .btn-gold:hover { transform: none; }
+      .lion-trigger:active .lion-eye-closed { opacity: 0; }
+      .lion-trigger:active .lion-eye-open { opacity: 1; }
+      .fixture-row:active { border-color: var(--gold); background: #0d1219; }
+      .btn-gold:active, .btn-ghost:active, .chip-btn:active, .nav-btn:active { filter: brightness(1.15); }
+    }
+
+    @media (max-width: 720px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+      /* Üst bar: sade; sekmeler alta taşındı */
+      .topbar {
+        /* backdrop-filter, içindeki fixed alt sekmeyi üst bara hapsediyordu: mobilde kapalı */
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(7, 9, 13, 0.98);
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 8px 14px;
+        padding-top: calc(8px + env(safe-area-inset-top, 0px));
+        padding-left: calc(14px + env(safe-area-inset-left, 0px));
+        padding-right: calc(14px + env(safe-area-inset-right, 0px));
+      }
+      .brand-box { gap: 9px; min-width: 0; }
+      .brand-mark { width: 30px; height: 30px; flex: none; }
+      .brand-title { font-size: 13px; letter-spacing: 1.2px; }
+      .brand-sub { font-size: 9px; letter-spacing: 0.5px; }
+      #topLeagueLabel { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .status-pill { font-size: 10px; padding: 5px 9px; white-space: nowrap; flex: none; }
+
+      /* Alt sekme çubuğu */
+      .nav-pills {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(7, 9, 13, 0.96);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+      }
+      .nav-btn {
+        min-height: 46px;
+        padding: 6px 4px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      /* Giriş ekranı */
+      .entry-screen { min-height: calc(100vh - 130px); min-height: calc(100dvh - 130px); padding: 24px 16px; }
+      .lion-trigger { width: 156px; height: 156px; }
+      .lion-trigger svg { width: 98px; height: 98px; }
+      .entry-brand { font-size: 22px; letter-spacing: 4px; margin-top: 18px; }
+      .entry-desc { font-size: 12.5px; padding: 0 6px; }
+      .entry-cta-pill {
+        max-width: 100%;
+        padding: 12px 18px;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.4;
+        letter-spacing: 1px;
+        font-size: 10.5px;
+      }
+      .league-picker-title { font-size: 16px; line-height: 1.35; }
+      .league-cards { gap: 12px; }
+      .league-card { padding: 18px 16px; border-radius: 14px; }
+      .league-name { font-size: 17px; }
+
+      /* Ana alan */
+      .container {
+        padding: 12px 12px 24px;
+        padding-left: calc(12px + env(safe-area-inset-left, 0px));
+        padding-right: calc(12px + env(safe-area-inset-right, 0px));
+      }
+      .panel { padding: 12px; margin-bottom: 12px; border-radius: 11px; }
+      .section-head { align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+      .section-title { font-size: 12px; letter-spacing: 0.8px; line-height: 1.35; }
+
+      /* Dokunma hedefleri + iOS yakınlaştırmasını önleyen 16px alanlar */
+      .btn-gold, .btn-ghost { min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
+      select, input[type="text"], input[type="number"], input[type="search"], textarea,
+      .search-mini, .field input, .stat-pair input, .quick-manual-bar input,
+      .manual-fixture-row select, .manual-fixture-row input { font-size: 16px; }
+      .field input, .quick-manual-bar input, .search-mini, .manual-fixture-row select, .manual-fixture-row input { min-height: 42px; }
+      .stat-pair input { min-height: 40px; }
+      .chip-btn { min-height: 38px; padding: 8px 12px; font-size: 12px; }
+
+      /* Hafta çubuğu: [← | hafta seç | →], altında başarı kutusu ve Lig Değiştir */
+      #view-fixtures .week-bar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+        width: 100%;
+      }
+      #view-fixtures .week-bar #weekSelect { width: 100%; min-width: 0; text-align: center; }
+      #view-fixtures .week-bar .success-meter,
+      #view-fixtures .week-bar #openLeagueSwitchBtn { grid-column: 1 / -1; }
+      #view-fixtures .week-bar .success-meter { justify-content: space-between; }
+      #view-match .week-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+      #view-match .section-head > .btn-ghost { width: 100%; }
+      #view-fixtures .section-head > .status-pill, .manual-fixture-panel .status-pill { align-self: flex-start; }
+
+      /* Fikstür paneli: maç listesi öne, manuel fikstür formu listenin altına */
+      #view-fixtures > .panel { display: flex; flex-direction: column; }
+      #view-fixtures > .panel > .section-head { order: 1; }
+      #view-fixtures > .panel > .filter-strip { order: 2; }
+      #view-fixtures > .panel > .fixtures-list { order: 3; }
+      #view-fixtures > .panel > .manual-fixture-panel { order: 4; margin-top: 18px; margin-bottom: 0; }
+
+      /* Manuel fikstür */
+      .manual-fixture-panel { padding: 10px; }
+      .manual-fixture-row select, .manual-fixture-row input { padding: 8px 4px; }
+      .manual-fixture-actions { flex-direction: column; align-items: stretch; }
+      .manual-fixture-actions .btn-gold { width: 100%; }
+
+      /* Filtre şeridi */
+      .filter-strip { flex-direction: column; align-items: stretch; gap: 8px; }
+      .filter-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .filter-strip > div:last-child { width: 100%; justify-content: space-between; }
+      .search-mini { flex: 1; min-width: 0; }
+
+      /* Fikstür satırı: kart görünümü (tahmin artık telefonda da görünür) */
+      .fixture-row {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-areas:
+          "week week action"
+          "home center away"
+          "pred pred pred";
+        gap: 8px 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .f-week { grid-area: week; font-size: 10.5px; align-self: center; }
+      .f-week br { display: none; }
+      .f-week .manual-fixture-date { margin-left: 6px; }
+      .f-week .manual-fixture-date::before { content: "·"; margin-right: 6px; }
+      .f-action { grid-area: action; display: block; font-size: 10.5px; align-self: center; }
+      .f-home { grid-area: home; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+      .f-away { grid-area: away; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+      .f-center { grid-area: center; min-width: 62px; padding: 6px 8px; }
+      .f-pred-col { grid-area: pred; display: flex; padding: 6px 8px; font-size: 11px; }
+      .f-pred-col span { font-size: 10px; }
+
+      /* Maç analizi */
+      .teams-vs { gap: 10px; }
+      .team-card { padding: 12px; }
+      .prob-grid { gap: 7px; }
+      .prob-box { padding: 9px 4px; }
+      .prob-box .lbl { font-size: 9px; letter-spacing: 0.5px; }
+      .prob-box .val { font-size: 16px; }
+      .bloom-metric-row { gap: 8px; }
+      .res-form-grid { gap: 8px; }
+      .stat-pair { grid-template-columns: 64px 1fr 64px; padding: 7px 8px; }
+      .stat-compare-list { grid-template-columns: 1fr; }
+      .sofascore-box { padding: 11px; }
+      .sofascore-box textarea { min-height: 140px; }
+      .action-row { flex-direction: column-reverse; align-items: stretch; }
+      .action-row .btn-gold, .action-row .btn-ghost { width: 100%; }
+
+      /* Veri & yedek */
+      .hub-card .btn-gold, .hub-card .btn-ghost { width: 100%; }
+      #importJsonInput { width: 100%; }
+      #view-data .section-head > .btn-ghost { width: 100%; }
+      .data-table-wrap { -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+      .data-table { min-width: 560px; font-size: 11.5px; }
+      .data-table th, .data-table td { padding: 8px 7px; }
+
+      /* Bildirim: alt sekmenin üstünde, ortalı */
+      .toast {
+        left: 12px; right: 12px;
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-sub { display: none; }
+      .nav-btn { font-size: 9.5px; }
+      .prob-box .val { font-size: 15px; }
+      .stat-pair { grid-template-columns: 54px 1fr 54px; }
+      .res-form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) and (orientation: landscape) {
+      .entry-screen { min-height: auto; padding: 16px; }
+      .lion-trigger { width: 110px; height: 110px; }
+      .lion-trigger svg { width: 70px; height: 70px; }
     }
   </style>
 </head>
