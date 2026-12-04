@@ -1124,9 +1124,7 @@
     @media (max-width: 720px) {
       body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 
-      /* Üst bar: sade; sekmeler alta taşındı */
       .topbar {
-        /* backdrop-filter, içindeki fixed alt sekmeyi üst bara hapsediyordu: mobilde kapalı */
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         background: rgba(7, 9, 13, 0.98);
@@ -1144,7 +1142,6 @@
       #topLeagueLabel { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .status-pill { font-size: 10px; padding: 5px 9px; white-space: nowrap; flex: none; }
 
-      /* Alt sekme çubuğu */
       .nav-pills {
         position: fixed;
         left: 0; right: 0; bottom: 0;
@@ -1167,7 +1164,6 @@
         text-align: center;
       }
 
-      /* Giriş ekranı */
       .entry-screen { min-height: calc(100vh - 130px); min-height: calc(100dvh - 130px); padding: 24px 16px; }
       .lion-trigger { width: 156px; height: 156px; }
       .lion-trigger svg { width: 98px; height: 98px; }
@@ -1187,7 +1183,6 @@
       .league-card { padding: 18px 16px; border-radius: 14px; }
       .league-name { font-size: 17px; }
 
-      /* Ana alan */
       .container {
         padding: 12px 12px 24px;
         padding-left: calc(12px + env(safe-area-inset-left, 0px));
@@ -1197,7 +1192,6 @@
       .section-head { align-items: flex-start; gap: 10px; margin-bottom: 12px; }
       .section-title { font-size: 12px; letter-spacing: 0.8px; line-height: 1.35; }
 
-      /* Dokunma hedefleri + iOS yakınlaştırmasını önleyen 16px alanlar */
       .btn-gold, .btn-ghost { min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
       select, input[type="text"], input[type="number"], input[type="search"], textarea,
       .search-mini, .field input, .stat-pair input, .quick-manual-bar input,
@@ -1206,7 +1200,6 @@
       .stat-pair input { min-height: 40px; }
       .chip-btn { min-height: 38px; padding: 8px 12px; font-size: 12px; }
 
-      /* Hafta çubuğu: [← | hafta seç | →], altında başarı kutusu ve Lig Değiştir */
       #view-fixtures .week-bar {
         display: grid;
         grid-template-columns: auto 1fr auto;
@@ -1221,26 +1214,22 @@
       #view-match .section-head > .btn-ghost { width: 100%; }
       #view-fixtures .section-head > .status-pill, .manual-fixture-panel .status-pill { align-self: flex-start; }
 
-      /* Fikstür paneli: maç listesi öne, manuel fikstür formu listenin altına */
       #view-fixtures > .panel { display: flex; flex-direction: column; }
       #view-fixtures > .panel > .section-head { order: 1; }
       #view-fixtures > .panel > .filter-strip { order: 2; }
       #view-fixtures > .panel > .fixtures-list { order: 3; }
       #view-fixtures > .panel > .manual-fixture-panel { order: 4; margin-top: 18px; margin-bottom: 0; }
 
-      /* Manuel fikstür */
       .manual-fixture-panel { padding: 10px; }
       .manual-fixture-row select, .manual-fixture-row input { padding: 8px 4px; }
       .manual-fixture-actions { flex-direction: column; align-items: stretch; }
       .manual-fixture-actions .btn-gold { width: 100%; }
 
-      /* Filtre şeridi */
       .filter-strip { flex-direction: column; align-items: stretch; gap: 8px; }
       .filter-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
       .filter-strip > div:last-child { width: 100%; justify-content: space-between; }
       .search-mini { flex: 1; min-width: 0; }
 
-      /* Fikstür satırı: kart görünümü (tahmin artık telefonda da görünür) */
       .fixture-row {
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         grid-template-areas:
@@ -1262,7 +1251,6 @@
       .f-pred-col { grid-area: pred; display: flex; padding: 6px 8px; font-size: 11px; }
       .f-pred-col span { font-size: 10px; }
 
-      /* Maç analizi */
       .teams-vs { gap: 10px; }
       .team-card { padding: 12px; }
       .prob-grid { gap: 7px; }
@@ -1278,7 +1266,6 @@
       .action-row { flex-direction: column-reverse; align-items: stretch; }
       .action-row .btn-gold, .action-row .btn-ghost { width: 100%; }
 
-      /* Veri & yedek */
       .hub-card .btn-gold, .hub-card .btn-ghost { width: 100%; }
       #importJsonInput { width: 100%; }
       #view-data .section-head > .btn-ghost { width: 100%; }
@@ -1286,7 +1273,6 @@
       .data-table { min-width: 560px; font-size: 11.5px; }
       .data-table th, .data-table td { padding: 8px 7px; }
 
-      /* Bildirim: alt sekmenin üstünde, ortalı */
       .toast {
         left: 12px; right: 12px;
         bottom: calc(80px + env(safe-area-inset-bottom, 0px));
@@ -1613,7 +1599,7 @@
 
   <script>
     /* =========================================================================
-       1. SEZON VERİLERİ (2026–2027 SÜPER LİG & PREMIER LİG)
+       1. SEZON VERİLERİ (2026–2027 SÜPER LİG & PREMIER LİG — HAM VERİLERE DOKUNULMADI)
        ========================================================================= */
     const STORAGE_KEY = "LIONSWAY_2026_27_V4";
 
@@ -2074,12 +2060,12 @@
         totalAwayGoals += ag;
         totalMatches++;
 
-        // Üstel zaman sönümlemesi (Dixon-Coles decay: yeni haftalar ~2.2x daha etkili)
+        // Üstel zaman sönümlemesi (Dixon-Coles decay: yeni haftalar daha yüksek ağırlıklı)
         const weeksAgo = Math.max(0, maxWeek - m.week);
-        const timeWeight = Math.exp(-0.115 * weeksAgo);
+        const timeWeight = Math.exp(-0.105 * weeksAgo);
 
         const st = m.result.stats || {};
-        // Bozuk/uç değerleri filtrele (örn: xG > 8 veya < 0 ise yoksay, xGOT/Büyük Şans ile telafi et)
+        // Bozuk/uç değerleri filtrele (örn: xG > 7.5 veya < 0 ise yoksay, xGOT/Büyük Şans ile telafi et)
         const hXg = parseSafeStatNumber(st.xg, "h", 0, 7.5);
         const aXg = parseSafeStatNumber(st.xg, "a", 0, 7.5);
         const hXgot = parseSafeStatNumber(st.xgot, "h", 0, 8.5);
@@ -2091,13 +2077,13 @@
         const hBox = parseSafeStatNumber(st.boxShots, "h", 0, 35);
         const aBox = parseSafeStatNumber(st.boxShots, "a", 0, 35);
 
-        // Starlizard (Tony Bloom) "Gerçek Gol Gücü (Underlying Expected Merit)" sentezi:
-        // Sadece tabeladaki gol değil; xG + xGOT + Büyük Şans + Gerçek Gol harmanı
+        // Gerçek Gol Gücü (Underlying Expected Merit) sentezi:
+        // Tabela golü + xG + xGOT + Büyük Şans harmanı
         const calcUnderlyingAttack = (goals, xg, xgot, bc) => {
-          const components = [{ val: goals, w: 0.34 }];
-          if (xg !== null) components.push({ val: xg, w: 0.38 });
+          const components = [{ val: goals, w: 0.36 }];
+          if (xg !== null) components.push({ val: xg, w: 0.36 });
           if (xgot !== null) components.push({ val: xgot, w: 0.16 });
-          if (bc !== null) components.push({ val: bc * 0.36, w: 0.12 });
+          if (bc !== null) components.push({ val: bc * 0.35, w: 0.12 });
           const wTot = components.reduce((s, c) => s + c.w, 0);
           return components.reduce((s, c) => s + c.val * c.w, 0) / wTot;
         };
@@ -2206,7 +2192,9 @@
           avgXgFor: r.xgCount > 0 ? r.xgForSum / r.xgCount : null,
           avgXgAgainst: r.xgCount > 0 ? r.xgAgainstSum / r.xgCount : null,
           xgDiff: r.xgCount > 0 ? (r.goalsInXgMatches - r.xgForSum) : null,
-          avgPressure: r.pressureCount > 0 ? r.pressureSum / r.pressureCount : null
+          avgPressure: r.pressureCount > 0 ? r.pressureSum / r.pressureCount : null,
+          htAvgFor: r.htCount > 0 ? r.htGoalsFor / r.htCount : null,
+          htAvgAgainst: r.htCount > 0 ? r.htGoalsAgainst / r.htCount : null
         };
       });
 
@@ -2279,13 +2267,14 @@
         avgAtt: leagueAvgGoal, avgDef: leagueAvgGoal,
         homeAttRate: leagueAvgHome, homeDefRate: leagueAvgAway,
         awayAttRate: leagueAvgAway, awayDefRate: leagueAvgHome,
-        avgXgFor: null, avgXgAgainst: null, xgDiff: null, xgCount: 0, avgPressure: null
+        avgXgFor: null, avgXgAgainst: null, xgDiff: null, xgCount: 0, avgPressure: null,
+        htAvgFor: null, htAvgAgainst: null
       };
 
       const hStats = rows.find(r => r.team === homeTeam) || defaultProfile;
       const aStats = rows.find(r => r.team === awayTeam) || defaultProfile;
 
-      // 1. İç Saha / Deplasman + Genel Güç Katsayıları (Çarpımsal Starlizard Modeli)
+      // 1. İç Saha / Deplasman + Genel Güç Katsayıları (Çarpımsal Model)
       // Ev sahibi için %62 genel zaman ağırlıklı güç + %38 iç saha özel gücü
       const hBlendAtt = hStats.avgAtt * 0.62 + hStats.homeAttRate * 0.38;
       const hBlendDef = hStats.avgDef * 0.62 + hStats.homeDefRate * 0.38;
@@ -2295,11 +2284,11 @@
       const aBlendDef = aStats.avgDef * 0.62 + aStats.awayDefRate * 0.38;
 
       // Lig ortalamasına göre göreceli hücum ve savunma çarpanları
-      const hAttackStrength = Math.max(0.42, Math.min(2.35, hBlendAtt / leagueAvgGoal));
-      const hDefenseWeakness = Math.max(0.42, Math.min(2.35, hBlendDef / leagueAvgGoal));
+      const hAttackStrength = Math.max(0.45, Math.min(2.25, hBlendAtt / leagueAvgGoal));
+      const hDefenseWeakness = Math.max(0.45, Math.min(2.25, hBlendDef / leagueAvgGoal));
 
-      const aAttackStrength = Math.max(0.42, Math.min(2.35, aBlendAtt / leagueAvgGoal));
-      const aDefenseWeakness = Math.max(0.42, Math.min(2.35, aBlendDef / leagueAvgGoal));
+      const aAttackStrength = Math.max(0.45, Math.min(2.25, aBlendAtt / leagueAvgGoal));
+      const aDefenseWeakness = Math.max(0.45, Math.min(2.25, aBlendDef / leagueAvgGoal));
 
       // Temel beklenen goller (Ev sahibi avantajı lig bazlı dinamik + cfg.homeAdv harmanı)
       const dynamicHomeBase = leagueAvgHome * 0.72 + (leagueAvgGoal + cfg.homeAdv) * 0.28;
@@ -2308,22 +2297,22 @@
       const homeBaseLambda = dynamicHomeBase * hAttackStrength * aDefenseWeakness;
       const awayBaseLambda = dynamicAwayBase * aAttackStrength * hDefenseWeakness;
 
-      // 2. Form Momentum Düzeltmesi (Zaten zaman ağırlıklı xG/gol kullanıldığı için double-counting yapmayan dengeli %12 momentum bandı)
+      // 2. Form Momentum Düzeltmesi (Zaman ağırlıklı veri kullanıldığı için double-counting önleyen dengeli %10 momentum bandı)
       const hFormScore = computeFormScore(hStats.last5);
       const aFormScore = computeFormScore(aStats.last5);
-      const hFormMult = 1 + hFormScore * 0.12;
-      const aFormMult = 1 + aFormScore * 0.12;
+      const hFormMult = 1 + hFormScore * 0.10;
+      const aFormMult = 1 + aFormScore * 0.10;
 
-      const lambda = Math.max(0.24, Math.min(4.2, homeBaseLambda * hFormMult));
-      const mu = Math.max(0.20, Math.min(3.8, awayBaseLambda * aFormMult));
+      const lambda = Math.max(0.25, Math.min(4.0, homeBaseLambda * hFormMult));
+      const mu = Math.max(0.22, Math.min(3.6, awayBaseLambda * aFormMult));
 
-      // 3. Dixon-Coles 0–8 Gol Olasılık Matrisi (Sıfır şişirme olmadan yüksek skorlu maçları da kapsar)
-      // Düşük gol beklentili dengeli maçlarda beraberlik/0-0 korelasyonu (-0.11) aktif olur
-      const rho = -0.11;
+      // 3. Dixon-Coles 0–8 Gol Olasılık Matrisi
+      const rho = -0.10;
       let pHome = 0, pDraw = 0, pAway = 0, pBtts = 0, pOver25 = 0, pOver15 = 0, pUnder35 = 0;
       let matrixTotal = 0;
       let bestScore = "1-0";
       let bestScoreProb = -1;
+      const topScoresList = [];
 
       const grid = [];
       for (let i = 0; i <= 8; i++) {
@@ -2350,12 +2339,16 @@
           if (i + j >= 3) pOver25 += pr;
           if (i + j <= 3) pUnder35 += pr;
 
+          topScoresList.push({ score: `${i}-${j}`, prob: pr * 100 });
           if (pr > bestScoreProb) {
             bestScoreProb = pr;
             bestScore = `${i}-${j}`;
           }
         }
       }
+
+      topScoresList.sort((a, b) => b.prob - a.prob);
+      const top3Scores = topScoresList.slice(0, 3);
 
       const pHomePct = pHome * 100;
       const pDrawPct = pDraw * 100;
@@ -2377,7 +2370,7 @@
         primary1x2Prob = pAwayPct;
       }
 
-      // 4. İddaa / Bahis Pazarları & Starlizard Net Karar Motoru
+      // 4. Ana Tercihler ve Güvenli Alternatifler (Çifte sayım olmadan net ayrım)
       const fairOdd1 = pHomePct > 0.5 ? (100 / pHomePct).toFixed(2) : "-";
       const fairOddX = pDrawPct > 0.5 ? (100 / pDrawPct).toFixed(2) : "-";
       const fairOdd2 = pAwayPct > 0.5 ? (100 / pAwayPct).toFixed(2) : "-";
@@ -2385,50 +2378,36 @@
       const fairOddUnder25 = pUnder25Pct > 0.5 ? (100 / pUnder25Pct).toFixed(2) : "-";
       const fairOddBtts = pBttsPct > 0.5 ? (100 / pBttsPct).toFixed(2) : "-";
 
-      // Çifte Şans Olasılıkları (İddaa kuponları için kritik)
       const p1X = pHomePct + pDrawPct;
       const pX2 = pAwayPct + pDrawPct;
 
-      // Öne çıkan en yüksek olasılıklı 2 tahmin havuzu (1X2 + Gol + Çifte Şans)
-      const topPickPool = [
+      // Ana seçim havuzu: MS 1/X/2, 2.5 Alt/Üst, KG Var/Yok (1.5 Üst ve ÇŞ ana tercihi ezmesin diye ayrı havuzda)
+      const coreMarketPool = [
         { code: "MS 1", label: `${homeTeam} Galibiyeti`, prob: pHomePct, fairOdd: fairOdd1, group: "1x2" },
         { code: "MS X", label: "Beraberlik", prob: pDrawPct, fairOdd: fairOddX, group: "1x2" },
         { code: "MS 2", label: `${awayTeam} Galibiyeti`, prob: pAwayPct, fairOdd: fairOdd2, group: "1x2" },
-        { code: "1X ÇŞ", label: `${homeTeam} Yenilmez (1X)`, prob: p1X, fairOdd: p1X > 0.5 ? (100 / p1X).toFixed(2) : "-", group: "dc" },
-        { code: "X2 ÇŞ", label: `${awayTeam} Yenilmez (X2)`, prob: pX2, fairOdd: pX2 > 0.5 ? (100 / pX2).toFixed(2) : "-", group: "dc" },
         { code: "2.5 ÜST", label: "Toplam 2.5 Gol Üst", prob: pOver25Pct, fairOdd: fairOddOver25, group: "ou25" },
         { code: "2.5 ALT", label: "Toplam 2.5 Gol Alt", prob: pUnder25Pct, fairOdd: fairOddUnder25, group: "ou25" },
         { code: "KG VAR", label: "Karşılıklı Gol Var", prob: pBttsPct, fairOdd: fairOddBtts, group: "btts" },
-        { code: "KG YOK", label: "Karşılıklı Gol Yok", prob: 100 - pBttsPct, fairOdd: (100 - pBttsPct) > 0.5 ? (100 / (100 - pBttsPct)).toFixed(2) : "-", group: "btts" },
-        { code: "1.5 ÜST", label: "Toplam 1.5 Gol Üst", prob: pOver15Pct, fairOdd: pOver15Pct > 0.5 ? (100 / pOver15Pct).toFixed(2) : "-", group: "ou15" }
+        { code: "KG YOK", label: "Karşılıklı Gol Yok", prob: 100 - pBttsPct, fairOdd: (100 - pBttsPct) > 0.5 ? (100 / (100 - pBttsPct)).toFixed(2) : "-", group: "btts" }
       ].sort((a, b) => b.prob - a.prob);
 
-      const featuredTop1 = topPickPool[0];
-      const featuredTop2 = topPickPool.find(item => item.group !== featuredTop1.group) || topPickPool[1];
+      const featuredTop1 = coreMarketPool[0];
+      const featuredTop2 = coreMarketPool.find(item => item.group !== featuredTop1.group) || coreMarketPool[1];
 
-      const markets = [
-        { code: "MS 1", label: `${homeTeam} Galibiyeti`, prob: pHomePct, fairOdd: fairOdd1, tier: "ana" },
-        { code: "MS 2", label: `${awayTeam} Galibiyeti`, prob: pAwayPct, fairOdd: fairOdd2, tier: "ana" },
-        { code: "2.5 ÜST", label: "Toplam 2.5 Gol Üst", prob: pOver25Pct, fairOdd: fairOddOver25, tier: "gol" },
-        { code: "2.5 ALT", label: "Toplam 2.5 Gol Alt", prob: pUnder25Pct, fairOdd: fairOddUnder25, tier: "gol" },
-        { code: "KG VAR", label: "Karşılıklı Gol Var", prob: pBttsPct, fairOdd: fairOddBtts, tier: "gol" },
-        { code: "KG YOK", label: "Karşılıklı Gol Yok", prob: 100 - pBttsPct, fairOdd: (100 - pBttsPct) > 0.5 ? (100 / (100 - pBttsPct)).toFixed(2) : "-", tier: "gol" }
-      ].sort((a, b) => b.prob - a.prob);
+      const primaryEdge = featuredTop1;
+      const secondaryEdge = featuredTop2;
 
-      const primaryEdge = markets[0];
-      const secondaryEdge = markets.find(m => m.tier !== primaryEdge.tier) || markets[1];
-
-      // En güvenli banko/kupon seçeneği (1X, X2, 1.5 Üst, 3.5 Alt dahil)
+      // Güvenli / Kombine Kupon Havuzu (Çifte Şans + 1.5 Üst + 3.5 Alt)
       const bankoPool = [
-        { code: "1X ÇŞ", prob: p1X },
-        { code: "X2 ÇŞ", prob: pX2 },
-        { code: "1.5 ÜST", prob: pOver15Pct },
-        { code: "3.5 ALT", prob: pUnder35Pct },
-        { code: primaryEdge.code, prob: primaryEdge.prob }
+        { code: "1X ÇŞ", label: `${homeTeam} Yenilmez`, prob: p1X, fairOdd: p1X > 0.5 ? (100 / p1X).toFixed(2) : "-" },
+        { code: "X2 ÇŞ", label: `${awayTeam} Yenilmez`, prob: pX2, fairOdd: pX2 > 0.5 ? (100 / pX2).toFixed(2) : "-" },
+        { code: "1.5 ÜST", label: "Toplam 1.5 Gol Üst", prob: pOver15Pct, fairOdd: pOver15Pct > 0.5 ? (100 / pOver15Pct).toFixed(2) : "-" },
+        { code: "3.5 ALT", label: "Toplam 3.5 Gol Alt", prob: pUnder35Pct, fairOdd: pUnder35Pct > 0.5 ? (100 / pUnder35Pct).toFixed(2) : "-" }
       ].sort((a, b) => b.prob - a.prob);
       const safestPick = bankoPool[0];
 
-      // Starlizard Adil Oran + %5 Piyasa Marjı Eşiği ve 1/4 Kelly Kasa Disiplini
+      // Adil Oran + %5 Piyasa Marjı Eşiği ve 1/4 Kelly Kasa Disiplini
       const pDec = primaryEdge.prob / 100;
       const impliedFair = Number(primaryEdge.fairOdd) || 2.0;
       const targetOdd = +(impliedFair * 1.05).toFixed(2);
@@ -2438,30 +2417,39 @@
 
       // xG Regresyon ve Şans Sapması Analizi
       let regressionNote = "Takımların tabela skorları ile ürettikleri xG/xGOT kalitesi dengeli ilerliyor.";
+      let regressionTone = "neutral";
       if (hStats.xgDiff !== null && aStats.xgDiff !== null) {
         if (hStats.xgDiff <= -1.4) {
-          regressionNote = `${homeTeam} ürettiği xG'nin ${Math.abs(hStats.xgDiff).toFixed(2)} gol altında kaldı (şanssız seri); pozitif gol regresyonu beklenir.`;
+          regressionNote = `${homeTeam} ürettiği xG'nin ${Math.abs(hStats.xgDiff).toFixed(2)} gol altında kaldı (şanssız seri); bu maçta gol patlaması potansiyeli yüksek.`;
+          regressionTone = "positive";
         } else if (aStats.xgDiff <= -1.4) {
           regressionNote = `${awayTeam} ürettiği xG'nin ${Math.abs(aStats.xgDiff).toFixed(2)} gol altında kaldı; deplasmanda sürpriz gol/puan potansiyeli yüksek.`;
+          regressionTone = "positive";
         } else if (hStats.xgDiff >= 1.8) {
-          regressionNote = `${homeTeam} beklentisinin +${hStats.xgDiff.toFixed(2)} gol üzerinde aşırı bitiricilik yakaladı; ortalamaya dönüş riski var.`;
+          regressionNote = `${homeTeam} beklentisinin +${hStats.xgDiff.toFixed(2)} gol üzerinde aşırı bitiricilik yakaladı; skor üretiminde normalleşme riski var.`;
+          regressionTone = "warn";
         } else if (aStats.xgDiff >= 1.8) {
           regressionNote = `${awayTeam} beklentisinin +${aStats.xgDiff.toFixed(2)} gol üzerinde skor buldu; savunma direnci karşısında regresyon izlenmeli.`;
+          regressionTone = "warn";
         }
       } else if (hStats.xgCount === 0 && aStats.xgCount === 0) {
         regressionNote = "Henüz Sofascore xG verisi girilmediği için Dixon-Coles modeli gol ve saha katsayılarını baz alıyor.";
       }
 
-      // Sinyal Netliği / Güven Derecesi (Olasılık farkı + örneklem derinliği)
+      // Sinyal Netliği / Güven Derecesi
       const minGames = Math.min(hStats.p, aStats.p);
       const topGap = Math.abs(pHomePct - pAwayPct);
-      let confidenceTag = "Dengeli / Pas Geçilebilir";
-      if (primaryEdge.prob >= 64 && minGames >= 4) {
-        confidenceTag = `A+ Banko Sinyal • ${safestPick.code} (%${safestPick.prob.toFixed(0)})`;
-      } else if (primaryEdge.prob >= 56 || topGap >= 24) {
-        confidenceTag = `Güçlü Edge • ${safestPick.code} (%${safestPick.prob.toFixed(0)})`;
-      } else if (primaryEdge.prob >= 51) {
-        confidenceTag = `Orta Sinyal • ${safestPick.code} (%${safestPick.prob.toFixed(0)})`;
+      let confidenceTag = "Dengeli Maç • Güvenli Seçenek Önerilir";
+      let confidenceLevel = "low";
+      if (primaryEdge.prob >= 62 && minGames >= 4) {
+        confidenceTag = `Yüksek Güven • Ana Yön Net (%${primaryEdge.prob.toFixed(0)})`;
+        confidenceLevel = "high";
+      } else if (primaryEdge.prob >= 55 || topGap >= 22) {
+        confidenceTag = `Güçlü Eğilim • Avantaj Belirgin (%${primaryEdge.prob.toFixed(0)})`;
+        confidenceLevel = "mid";
+      } else if (primaryEdge.prob >= 50) {
+        confidenceTag = `Orta Sinyal • Kontrollü Tercih (%${primaryEdge.prob.toFixed(0)})`;
+        confidenceLevel = "mid";
       }
 
       return {
@@ -2482,10 +2470,15 @@
         pHome: pHomePct.toFixed(1),
         pDraw: pDrawPct.toFixed(1),
         pAway: pAwayPct.toFixed(1),
+        p1X: p1X.toFixed(1),
+        pX2: pX2.toFixed(1),
         pBtts: pBttsPct.toFixed(1),
+        pOver15: pOver15Pct.toFixed(1),
         pOver25: pOver25Pct.toFixed(1),
+        pUnder35: pUnder35Pct.toFixed(1),
         bestScore,
         bestScoreProb: (bestScoreProb * normFactor * 100).toFixed(1),
+        top3Scores,
         featuredTop1,
         featuredTop2,
         primary1x2Code,
@@ -2497,6 +2490,7 @@
           fairOddX,
           fairOdd2,
           fairOddOver25,
+          fairOddUnder25,
           fairOddBtts,
           primaryEdge,
           secondaryEdge,
@@ -2504,7 +2498,9 @@
           targetOdd: targetOdd.toFixed(2),
           quarterKellyPct: quarterKellyPct.toFixed(2),
           regressionNote,
+          regressionTone,
           confidenceTag,
+          confidenceLevel,
           hAdv: hStats,
           aAdv: aStats
         }
@@ -3131,7 +3127,7 @@
           rate: w.total > 0 ? (w.hits / w.total) * 100 : null
         }));
 
-      const recent = byWeek.slice(-8); // son 8 haftanın sparkline'ı
+      const recent = byWeek.slice(-8);
       const total = matches.length;
       const rate = total > 0 ? (hits / total) * 100 : null;
 
@@ -3163,7 +3159,6 @@
       valueEl.className = "success-meter-value mono " + (rate >= 55 ? "good" : rate >= 45 ? "mid" : "low");
       countEl.textContent = `${perf.hits} / ${perf.total}`;
 
-      // Sparkline: son haftalar
       const maxBars = 8;
       const bars = perf.recent.slice(-maxBars);
       while (bars.length < maxBars) bars.unshift({ rate: null, total: 0, hits: 0, week: 0 });
@@ -3184,7 +3179,7 @@
           : "Haftalık isabet";
       }
 
-      meter.title = `Genel isabet: %${rate.toFixed(1)} (${perf.hits}/${perf.total})\nÖne çıkan 1. tahmin (featuredTop1) baz alınır.`;
+      meter.title = `Genel isabet: %${rate.toFixed(1)} (${perf.hits}/${perf.total})\nÖne çıkan 1. ana tercih baz alınır.`;
     }
 
     function renderFixtures() {
@@ -3241,74 +3236,59 @@
         }
         return `
           <div class="fixture-row" data-match-id="${m.id}">
-            <span class="f-week mono">${m.week}. Hafta${m.date ? `<br><span class="manual-fixture-date">${escapeHtml(m.date)}</span>` : ""}</span>
-            <span class="f-home">${m.home}</span>
-            <span class="f-center mono ${hasRes ? "played" : ""}">${centerText}</span>
-            <span class="f-away">${m.away}</span>
-            <span class="f-pred-col mono ${predClass}" title="En yüksek olasılıklı 2 tahmin ve skor tahmini">
+            <div class="f-week mono">${m.week}. Hafta${m.date ? `<br><span class="manual-fixture-date">${m.date.split("-").reverse().join(".")}</span>` : ""}</div>
+            <div class="f-home">${m.home}</div>
+            <div class="f-center mono ${hasRes ? "played" : ""}">${centerText}</div>
+            <div class="f-away">${m.away}</div>
+            <div class="f-pred-col mono ${predClass}">
               <div class="f-pred-top2">
-                <strong>1) ${top1.code} %${top1.prob.toFixed(0)}</strong>
-                <span>• 2) ${top2.code} %${top2.prob.toFixed(0)}</span>
+                <strong>1. ${top1.code} %${top1.prob.toFixed(0)}</strong>
+                <span>•</span>
+                <span>2. ${top2.code} %${top2.prob.toFixed(0)}</span>
               </div>
-              <span class="f-pred-score">Skor Tahmini: ${pred.bestScore}</span>
+              <span class="f-pred-score">Skor: ${pred.bestScore} (%${pred.bestScoreProb})</span>
               ${hitBadge}
-            </span>
-            <span class="f-action">${hasRes ? "Detay / Düzenle →" : "Analiz & Gir →"}</span>
+            </div>
+            <div class="f-action">${hasRes ? "Detay & Düzenle →" : "Analiz & Gir →"}</div>
           </div>
         `;
       }).join("");
+    }
 
-      container.querySelectorAll(".fixture-row").forEach(row => {
-        row.addEventListener("click", () => {
-          openMatchDetail(row.getAttribute("data-match-id"));
-        });
-      });
+    function renderFormDots(arr) {
+      if (!arr || !arr.length) {
+        return `<span class="mono" style="font-size:11px; color:var(--muted);">Henüz maç yok</span>`;
+      }
+      return arr.map(r => `<span class="f-dot ${r}">${r === "W" ? "G" : r === "D" ? "B" : "M"}</span>`).join("");
     }
 
     function buildRecordedSummaryHtml(match) {
-      const res = match.result;
-      if (!res || res.hg === null || res.ag === null || res.hg === "" || res.ag === "") {
+      if (!match || !match.result || match.result.hg === null || match.result.hg === "") {
         return "";
       }
-
-      const htText = (res.htHg !== null && res.htHg !== undefined && res.htAg !== null && res.htAg !== undefined)
-        ? `İY: <strong class="mono">${res.htHg} - ${res.htAg}</strong>`
-        : "İY: <span style='color:var(--muted);'>Girilmedi</span>";
-
-      const secondHalfHg = (res.htHg !== null && res.htHg !== undefined) ? Math.max(0, Number(res.hg) - Number(res.htHg)) : null;
-      const secondHalfAg = (res.htAg !== null && res.htAg !== undefined) ? Math.max(0, Number(res.ag) - Number(res.htAg)) : null;
-      const shText = (secondHalfHg !== null && secondHalfAg !== null)
-        ? `2. Yarı: <strong class="mono">${secondHalfHg} - ${secondHalfAg}</strong>`
+      const res = match.result;
+      const st = res.stats || {};
+      const filledPairs = STAT_FIELDS_DEF.filter(f => st[f.key] && (st[f.key].h !== "" || st[f.key].a !== ""));
+      const htLine = (res.htHg !== null && res.htHg !== undefined && res.htHg !== "")
+        ? ` • İlk Yarı: <strong>${res.htHg} - ${res.htAg}</strong>`
         : "";
 
-      const statsObj = res.stats || {};
-      const statRows = STAT_FIELDS_DEF
-        .filter(f => statsObj[f.key] && (statsObj[f.key].h !== "" || statsObj[f.key].a !== ""))
-        .map(f => `
-          <div class="stat-compare-item">
-            <span class="sh mono">${statsObj[f.key].h || "-"}</span>
-            <span class="sl">${f.label}</span>
-            <span class="sa mono">${statsObj[f.key].a || "-"}</span>
-          </div>
-        `).join("");
+      const statsGridHtml = filledPairs.length
+        ? `<div class="stat-compare-list">${filledPairs.map(f => `
+            <div class="stat-compare-item mono">
+              <span class="sh">${st[f.key].h ?? "-"}</span>
+              <span class="sl">${f.label}</span>
+              <span class="sa">${st[f.key].a ?? "-"}</span>
+            </div>
+          `).join("")}</div>`
+        : `<div style="font-size:11.5px; color:var(--muted);">Bu maç için henüz detaylı istatistik kaydı girilmemiş.</div>`;
 
       return `
         <div class="recorded-summary">
-          <div class="recorded-summary-title mono">KAYITLI MAÇ VERİSİ • MS ${res.hg} - ${res.ag}</div>
-          <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:12px; margin-bottom:${statRows ? "10px" : "0"};">
-            <span>${htText}</span>
-            ${shText ? `<span>${shText}</span>` : ""}
-          </div>
-          ${statRows ? `<div class="stat-compare-list">${statRows}</div>` : ""}
+          <div class="recorded-summary-title mono">KAYITLI MAÇ ÖZETİ • MS ${res.hg} - ${res.ag}${htLine}</div>
+          ${statsGridHtml}
         </div>
       `;
-    }
-
-    function renderFormDots(formArr) {
-      if (!Array.isArray(formArr) || !formArr.length) {
-        return `<span style="font-size:11px; color:var(--muted);">Henüz oynanmış maç yok</span>`;
-      }
-      return formArr.map(ch => `<span class="f-dot mono ${ch}">${ch}</span>`).join("");
     }
 
     function openMatchDetail(matchId) {
@@ -3330,227 +3310,204 @@
       ].sort((a, b) => b.value - a.value);
       const bestOutcome = outcomeRows[0];
       const sampleMatches = Math.min(Number(pred.hStats.p) || 0, Number(pred.aStats.p) || 0);
-      const sampleLabel = sampleMatches < 3 ? "Çok sınırlı" : sampleMatches < 8 ? "Gelişmekte" : "Daha geniş";
       const formText = arr => Array.isArray(arr) && arr.length ? arr.join(" · ") : "Veri yok";
       const rate = (goals, played, fallback) => played > 0 ? (goals / played).toFixed(2) : `${fallback.toFixed(2)}*`;
-      const fmtForm = n => `${n >= 0 ? "+" : ""}${n.toFixed(3)}`;
+      const fmtSigned = n => `${n >= 0 ? "+" : ""}${n.toFixed(2)}`;
       const bl = pred.bloom;
+
+      const totalExpGoals = (Number(pred.lambda) + Number(pred.mu)).toFixed(2);
+      const homeSharePct = Number(totalExpGoals) > 0
+        ? Math.round((Number(pred.lambda) / Number(totalExpGoals)) * 100)
+        : 50;
+      const awaySharePct = 100 - homeSharePct;
+
+      const confColor = bl.confidenceLevel === "high"
+        ? "var(--green)"
+        : bl.confidenceLevel === "mid"
+          ? "var(--gold-bright)"
+          : "var(--sky)";
 
       document.getElementById("matchTeamsHeader").innerHTML = `
         <div class="team-card">
-          <div class="mono" style="font-size:10px; color:var(--gold);">EV SAHİBİ</div>
-          <h3>${match.home}</h3>
-          <div style="font-size:11.5px; color:var(--muted);">O: ${pred.hStats.p} • AG: ${pred.hStats.gf} • YG: ${pred.hStats.ga} • Form Etki: ${(pred.hFormScore >= 0 ? "+" : "") + (pred.hFormScore * 12).toFixed(1)}%</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="mono" style="font-size:10px; color:var(--gold);">EV SAHİBİ</span>
+            <span class="mono" style="font-size:10.5px; color:var(--muted);">${pred.hStats.pts} Puan • ${pred.hStats.p} Maç</span>
+          </div>
+          <h3 style="margin-top:4px;">${match.home}</h3>
+          <div style="font-size:11.5px; color:var(--muted);">
+            Gol: <strong style="color:var(--txt);">${pred.hStats.gf}:${pred.hStats.ga}</strong>
+            ${pred.hStats.avgXgFor !== null ? ` • Ort. xG: <strong style="color:var(--gold-bright);">${pred.hStats.avgXgFor.toFixed(2)}</strong>` : ""}
+            • Form Etki: <strong style="color:${pred.hFormScore >= 0 ? "var(--green)" : "var(--red)"};">${(pred.hFormScore >= 0 ? "+" : "") + (pred.hFormScore * 10).toFixed(1)}%</strong>
+          </div>
           <div class="form-dots">${renderFormDots(pred.hStats.last5)}</div>
         </div>
         <div class="mono" style="text-align:center; font-size:14px; font-weight:700; color:var(--gold-bright);">VS</div>
         <div class="team-card">
-          <div class="mono" style="font-size:10px; color:var(--sky);">DEPLASMAN</div>
-          <h3>${match.away}</h3>
-          <div style="font-size:11.5px; color:var(--muted);">O: ${pred.aStats.p} • AG: ${pred.aStats.gf} • YG: ${pred.aStats.ga} • Form Etki: ${(pred.aFormScore >= 0 ? "+" : "") + (pred.aFormScore * 12).toFixed(1)}%</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="mono" style="font-size:10px; color:var(--sky);">DEPLASMAN</span>
+            <span class="mono" style="font-size:10.5px; color:var(--muted);">${pred.aStats.pts} Puan • ${pred.aStats.p} Maç</span>
+          </div>
+          <h3 style="margin-top:4px;">${match.away}</h3>
+          <div style="font-size:11.5px; color:var(--muted);">
+            Gol: <strong style="color:var(--txt);">${pred.aStats.gf}:${pred.aStats.ga}</strong>
+            ${pred.aStats.avgXgFor !== null ? ` • Ort. xG: <strong style="color:var(--sky);">${pred.aStats.avgXgFor.toFixed(2)}</strong>` : ""}
+            • Form Etki: <strong style="color:${pred.aFormScore >= 0 ? "var(--green)" : "var(--red)"};">${(pred.aFormScore >= 0 ? "+" : "") + (pred.aFormScore * 10).toFixed(1)}%</strong>
+          </div>
           <div class="form-dots">${renderFormDots(pred.aStats.last5)}</div>
         </div>
       `;
 
+      const evHit = evaluatePredictionHit(pred, match.result);
+      const hitBannerHtml = evHit
+        ? `<div class="${evHit.hit ? "pred-result-hit" : "pred-result-miss"} mono" style="margin-bottom:14px; padding:10px 13px; border-radius:9px; font-size:12px; font-weight:700; letter-spacing:0.5px;">
+            ${evHit.hit ? "✓ TAHMİN TUTTU" : "✕ TAHMİN TUTMADI"} • 1. Tercih: ${evHit.predicted} (%${evHit.prob}) → Gerçekleşen Skor: ${evHit.actualScore}
+          </div>`
+        : "";
+
+      const topScoresHtml = (pred.top3Scores || [])
+        .map((s, idx) => `<span class="mono" style="padding:2px 7px; border-radius:5px; background:${idx === 0 ? "rgba(104, 201, 150, 0.16)" : "rgba(255,255,255,0.04)"}; border:1px solid ${idx === 0 ? "rgba(104, 201, 150, 0.4)" : "var(--line-soft)"}; color:${idx === 0 ? "var(--green)" : "var(--muted)"}; font-size:10.5px;">${s.score} (%${s.prob.toFixed(1)})</span>`)
+        .join(" ");
+
       document.getElementById("predictionPanel").innerHTML = `
-        <div class="prob-grid">
-          <div class="prob-box" style="border-color:rgba(217, 179, 109, 0.45);">
-            <div class="lbl">1. Öne Çıkan Tahmin (En Yüksek)</div>
-            <div class="val mono">${pred.featuredTop1.code} • %${pred.featuredTop1.prob.toFixed(1)}</div>
-            <div style="font-size:10.5px; color:var(--muted); margin-top:3px;">${pred.featuredTop1.label}</div>
+        ${hitBannerHtml}
+
+        <!-- ÜST KARAR KARTLARI: 1. ANA TERCİH, 2. ALTERNATİF, GÜVENLİ SEÇENEK -->
+        <div class="threecol" style="margin-bottom:14px;">
+          <div class="bloom-box" style="border-color:rgba(217, 179, 109, 0.55);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <span class="bloom-badge" style="margin:0;">1. ANA TERCİH</span>
+              <span class="mono" style="font-size:10.5px; color:var(--muted);">Adil Oran: <strong style="color:var(--txt);">${pred.featuredTop1.fairOdd}</strong></span>
+            </div>
+            <div class="mono" style="font-size:20px; font-weight:800; color:var(--gold-bright); line-height:1.2;">
+              ${pred.featuredTop1.code} • %${pred.featuredTop1.prob.toFixed(1)}
+            </div>
+            <div style="font-size:11.5px; color:var(--txt); margin-top:4px; font-weight:600;">${pred.featuredTop1.label}</div>
+            <div style="font-size:10.5px; color:var(--muted); margin-top:6px;">
+              Değer Eşiği: <span class="mono" style="color:var(--green);">≥ ${bl.targetOdd}</span> • Kasa: <span class="mono">${bl.quarterKellyPct}%</span>
+            </div>
           </div>
-          <div class="prob-box">
-            <div class="lbl">2. Öne Çıkan Tahmin</div>
-            <div class="val mono" style="color:var(--sky);">${pred.featuredTop2.code} • %${pred.featuredTop2.prob.toFixed(1)}</div>
-            <div style="font-size:10.5px; color:var(--muted); margin-top:3px;">${pred.featuredTop2.label}</div>
+
+          <div class="sub-box" style="border-color:rgba(121, 184, 255, 0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <span class="bloom-badge" style="margin:0; background:rgba(121, 184, 255, 0.14); color:var(--sky); border-color:rgba(121, 184, 255, 0.35);">2. ALTERNATİF</span>
+              <span class="mono" style="font-size:10.5px; color:var(--muted);">Adil Oran: <strong style="color:var(--txt);">${pred.featuredTop2.fairOdd}</strong></span>
+            </div>
+            <div class="mono" style="font-size:20px; font-weight:800; color:var(--sky); line-height:1.2;">
+              ${pred.featuredTop2.code} • %${pred.featuredTop2.prob.toFixed(1)}
+            </div>
+            <div style="font-size:11.5px; color:var(--txt); margin-top:4px; font-weight:600;">${pred.featuredTop2.label}</div>
+            <div style="font-size:10.5px; color:var(--muted); margin-top:6px;">
+              Farklı pazardaki en güçlü ikinci senaryo
+            </div>
           </div>
-          <div class="prob-box" style="border-color:rgba(104, 201, 150, 0.35);">
-            <div class="lbl">Skor Tahmini</div>
-            <div class="val mono" style="color:var(--green);">${pred.bestScore}</div>
-            <div style="font-size:10.5px; color:var(--muted); margin-top:3px;">Tam Skor Olasılığı: %${pred.bestScoreProb}</div>
+
+          <div class="sub-box" style="border-color:rgba(104, 201, 150, 0.38);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <span class="bloom-badge" style="margin:0; background:rgba(104, 201, 150, 0.14); color:var(--green); border-color:rgba(104, 201, 150, 0.35);">GÜVENLİ / KOMBİNE</span>
+              <span class="mono" style="font-size:10.5px; color:var(--muted);">Adil Oran: <strong style="color:var(--txt);">${bl.safestPick.fairOdd}</strong></span>
+            </div>
+            <div class="mono" style="font-size:20px; font-weight:800; color:var(--green); line-height:1.2;">
+              ${bl.safestPick.code} • %${bl.safestPick.prob.toFixed(1)}
+            </div>
+            <div style="font-size:11.5px; color:var(--txt); margin-top:4px; font-weight:600;">${bl.safestPick.label}</div>
+            <div style="font-size:10.5px; color:${confColor}; margin-top:6px; font-weight:600;">
+              ${bl.confidenceTag}
+            </div>
           </div>
         </div>
+
+        <!-- 1X2 MAÇ SONUCU OLASILIKLARI & ADİL ORANLAR -->
         <div class="prob-grid">
-          <div class="prob-box">
-            <div class="lbl">MS 1 (${match.home})</div>
+          <div class="prob-box" style="${pred.primary1x2Code === "MS 1" ? "border-color:rgba(217, 179, 109, 0.5);" : ""}">
+            <div class="lbl">MS 1 • ${match.home}</div>
             <div class="val mono">%${pred.pHome}</div>
+            <div class="mono" style="font-size:10.5px; color:var(--muted); margin-top:4px;">Adil Oran: <strong style="color:var(--txt);">${bl.fairOdd1}</strong> • 1X: %${pred.p1X}</div>
           </div>
-          <div class="prob-box">
-            <div class="lbl">MS X (Beraberlik)</div>
+          <div class="prob-box" style="${pred.primary1x2Code === "MS X" ? "border-color:rgba(217, 179, 109, 0.5);" : ""}">
+            <div class="lbl">MS X • BERABERLİK</div>
             <div class="val mono">%${pred.pDraw}</div>
+            <div class="mono" style="font-size:10.5px; color:var(--muted); margin-top:4px;">Adil Oran: <strong style="color:var(--txt);">${bl.fairOddX}</strong></div>
           </div>
-          <div class="prob-box">
-            <div class="lbl">MS 2 (${match.away})</div>
+          <div class="prob-box" style="${pred.primary1x2Code === "MS 2" ? "border-color:rgba(217, 179, 109, 0.5);" : ""}">
+            <div class="lbl">MS 2 • ${match.away}</div>
             <div class="val mono">%${pred.pAway}</div>
+            <div class="mono" style="font-size:10.5px; color:var(--muted); margin-top:4px;">Adil Oran: <strong style="color:var(--txt);">${bl.fairOdd2}</strong> • X2: %${pred.pX2}</div>
           </div>
         </div>
-        <div class="threecol">
+
+        <!-- BEKLENEN GOL (xG), GOL PAZARLARI VE EN OLASI SKORLAR -->
+        <div class="twocol" style="margin-bottom:12px;">
           <div class="sub-box">
-            <strong>Gol Beklentisi (xG + Dixon-Coles)</strong><br/>
-            ${match.home} gol beklentisi: <span class="mono">${pred.lambda}</span><br/>
-            ${match.away} gol beklentisi: <span class="mono">${pred.mu}</span><br/>
-            Toplam beklenen gol: <span class="mono">${(Number(pred.lambda) + Number(pred.mu)).toFixed(2)}</span><br/>
-            Skor tahmini: <span class="mono" style="color:var(--gold-bright);">${pred.bestScore} (%${pred.bestScoreProb})</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>Beklenen Gol Gücü (λ / μ)</strong>
+              <span class="mono" style="font-size:11px; color:var(--gold-bright);">Toplam: ${totalExpGoals} Gol</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span>${match.home}: <strong class="mono" style="color:var(--gold-bright);">${pred.lambda}</strong></span>
+              <span>${match.away}: <strong class="mono" style="color:var(--sky);">${pred.mu}</strong></span>
+            </div>
+            <div style="height:7px; border-radius:999px; background:rgba(121, 184, 255, 0.25); overflow:hidden; display:flex; margin-bottom:8px;">
+              <div style="width:${homeSharePct}%; background:var(--gold-bright);"></div>
+              <div style="width:${awaySharePct}%; background:var(--sky);"></div>
+            </div>
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <span>Hücum Payı: %${homeSharePct} – %${awaySharePct}</span>
+              <span>Örneklem: ${sampleMatches} ortak hafta</span>
+            </div>
           </div>
+
           <div class="sub-box">
-            <strong>Gol Piyasası Olasılıkları</strong><br/>
-            KG Var: <span class="mono">%${pred.pBtts}</span> (Adil: <span class="mono">${bl.fairOddBtts}</span>)<br/>
-            2.5 Üst: <span class="mono">%${pred.pOver25}</span> (Adil: <span class="mono">${bl.fairOddOver25}</span>)<br/>
-            2.5 Alt: <span class="mono">%${(100 - Number(pred.pOver25)).toFixed(1)}</span><br/>
-            1X2 Adil Oranlar: <span class="mono">${bl.fairOdd1} / ${bl.fairOddX} / ${bl.fairOdd2}</span>
-          </div>
-          <div class="bloom-box">
-            <span class="bloom-badge mono">MAÇ TAHMİN • TONY BLOOM STRATEJİSİ</span>
-            <div class="bloom-metric-row">
-              <span>Ana Değer Yönü:</span>
-              <strong class="mono" style="color:var(--gold-bright);">${bl.primaryEdge.code} (%${bl.primaryEdge.prob.toFixed(1)})</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>Gol Pazarları &amp; En Olası Skorlar</strong>
+              <span class="mono" style="font-size:11px; color:var(--green);">1. Skor: ${pred.bestScore}</span>
             </div>
             <div class="bloom-metric-row">
-              <span>Alternatif Yön:</span>
-              <span class="mono">${bl.secondaryEdge.code} (%${bl.secondaryEdge.prob.toFixed(1)})</span>
+              <span style="color:var(--muted);">1.5 Üst / 2.5 Üst / 3.5 Alt</span>
+              <span class="mono"><strong>%${pred.pOver15}</strong> • <strong>%${pred.pOver25}</strong> • <strong>%${pred.pUnder35}</strong></span>
             </div>
             <div class="bloom-metric-row">
-              <span>Adil Oran / Giriş Eşiği:</span>
-              <span class="mono">${bl.primaryEdge.fairOdd} → <strong style="color:var(--green);">≥ ${bl.targetOdd}</strong></span>
+              <span style="color:var(--muted);">KG Var / KG Yok (Adil Oran)</span>
+              <span class="mono"><strong>%${pred.pBtts}</strong> (${bl.fairOddBtts}) • %${(100 - Number(pred.pBtts)).toFixed(1)}</span>
             </div>
-            <div class="bloom-metric-row">
-              <span>Bloom xG Harmanı:</span>
-              <span class="mono">${bl.bloomExpHome} - ${bl.bloomExpAway}</span>
-            </div>
-            <div class="bloom-metric-row">
-              <span>1/4 Kelly Kasa Disiplini:</span>
-              <span class="mono">%${bl.quarterKellyPct} • ${bl.confidenceTag}</span>
-            </div>
-            <div style="margin-top:6px; font-size:11px; color:var(--muted);">
-              ${bl.regressionNote}
+            <div style="margin-top:8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:10.5px; color:var(--muted);">Top 3 Skor:</span>
+              ${topScoresHtml}
             </div>
           </div>
         </div>
-        ${(() => {
-          const ev = evaluatePredictionHit(pred, match.result);
-          if (!ev) return "";
-          const cls = ev.hit ? "pred-result-hit" : "pred-result-miss";
-          const label = ev.hit ? "TAHMİN TUTTU" : "TAHMİN TUTMADI";
-          return `<div class="${cls} mono" style="margin-bottom:12px; padding:10px 12px; border-radius:9px; font-size:12px; font-weight:700; letter-spacing:0.6px;">
-            ${label} • En Yüksek İhtimal: ${ev.predicted} (%${ev.prob}) → Maç Sonucu: ${ev.actualScore}
-          </div>`;
-        })()}
+
+        <!-- ÖZET ANALİZ & xG REGRESYON UYARISI -->
         <div class="insight-banner">
-          <strong>Öne çıkan 2 tahmin:</strong> 1) <strong class="mono">${pred.featuredTop1.code} (%${pred.featuredTop1.prob.toFixed(1)})</strong> • 2) <strong class="mono">${pred.featuredTop2.code} (%${pred.featuredTop2.prob.toFixed(1)})</strong> • Skor tahmini: <strong class="mono">${pred.bestScore}</strong>.
-          Tony Bloom prensibine göre <strong>${bl.primaryEdge.label}</strong> için iddaa/piyasa oranı <strong class="mono">${bl.targetOdd}</strong> ve üzerindeyse pozitif beklenen değer (+EV) oluşur.
-          Veri örneklemi <strong>${sampleLabel.toLowerCase()}</strong> (${sampleMatches} maç) düzeyindedir.
-        </div>
-          <div class="prob-box">
-            <div class="lbl">MS X (Beraberlik)</div>
-            <div class="val mono">%${pred.pDraw}</div>
-          </div>
-          <div class="prob-box">
-            <div class="lbl">MS 2 (${match.away})</div>
-            <div class="val mono">%${pred.pAway}</div>
+          <strong>Net Okuma:</strong> 1X2 tarafında ibre <strong class="mono">${bestOutcome.label} (%${bestOutcome.value.toFixed(1)})</strong> yönünde.
+          Ana tercih <strong class="mono">${pred.featuredTop1.code} (%${pred.featuredTop1.prob.toFixed(1)})</strong>, alternatif ise <strong class="mono">${pred.featuredTop2.code} (%${pred.featuredTop2.prob.toFixed(1)})</strong>.
+          <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--line-soft); font-size:11.5px; color:${bl.regressionTone === "positive" ? "var(--green)" : bl.regressionTone === "warn" ? "var(--gold-bright)" : "var(--muted)"};">
+            <strong>xG Sapma / Regresyon:</strong> ${bl.regressionNote}
           </div>
         </div>
-        <div class="threecol">
-          <div class="sub-box">
-            <strong>Gol Beklentisi (xG + Dixon-Coles)</strong><br/>
-            ${match.home} gol beklentisi: <span class="mono">${pred.lambda}</span><br/>
-            ${match.away} gol beklentisi: <span class="mono">${pred.mu}</span><br/>
-            Toplam beklenen gol: <span class="mono">${(Number(pred.lambda) + Number(pred.mu)).toFixed(2)}</span><br/>
-            En olası skor: <span class="mono" style="color:var(--gold-bright);">${pred.bestScore}</span>
-          </div>
-          <div class="sub-box">
-            <strong>Gol Piyasası Olasılıkları</strong><br/>
-            KG Var: <span class="mono">%${pred.pBtts}</span> (Adil: <span class="mono">${bl.fairOddBtts}</span>)<br/>
-            2.5 Üst: <span class="mono">%${pred.pOver25}</span> (Adil: <span class="mono">${bl.fairOddOver25}</span>)<br/>
-            2.5 Alt: <span class="mono">%${(100 - Number(pred.pOver25)).toFixed(1)}</span><br/>
-            1X2 Adil Oranlar: <span class="mono">${bl.fairOdd1} / ${bl.fairOddX} / ${bl.fairOdd2}</span>
-          </div>
-          <div class="bloom-box">
-            <span class="bloom-badge mono">MAÇ TAHMİN • TONY BLOOM STRATEJİSİ</span>
-            <div class="bloom-metric-row">
-              <span>Ana Değer Yönü:</span>
-              <strong class="mono" style="color:var(--gold-bright);">${bl.primaryEdge.code} (%${bl.primaryEdge.prob.toFixed(1)})</strong>
-            </div>
-            <div class="bloom-metric-row">
-              <span>Alternatif Yön:</span>
-              <span class="mono">${bl.secondaryEdge.code} (%${bl.secondaryEdge.prob.toFixed(1)})</span>
-            </div>
-            <div class="bloom-metric-row">
-              <span>Adil Oran / Giriş Eşiği:</span>
-              <span class="mono">${bl.primaryEdge.fairOdd} → <strong style="color:var(--green);">≥ ${bl.targetOdd}</strong></span>
-            </div>
-            <div class="bloom-metric-row">
-              <span>Bloom xG Harmanı:</span>
-              <span class="mono">${bl.bloomExpHome} - ${bl.bloomExpAway}</span>
-            </div>
-            <div class="bloom-metric-row">
-              <span>1/4 Kelly Kasa Disiplini:</span>
-              <span class="mono">%${bl.quarterKellyPct} • ${bl.confidenceTag}</span>
-            </div>
-            <div style="margin-top:6px; font-size:11px; color:var(--muted);">
-              ${bl.regressionNote}
-            </div>
-          </div>
-        </div>
-        ${(() => {
-          const ev = evaluatePredictionHit(pred, match.result);
-          if (!ev) return "";
-          const cls = ev.hit ? "pred-result-hit" : "pred-result-miss";
-          const label = ev.hit ? "TAHMİN TUTTU" : "TAHMİN TUTMADI";
-          return `<div class="${cls} mono" style="margin-bottom:12px; padding:10px 12px; border-radius:9px; font-size:12px; font-weight:700; letter-spacing:0.6px;">
-            ${label} • Model: ${ev.predicted} (%${ev.prob}) → Gerçek: ${ev.actual}
-          </div>`;
-        })()}
-        <div class="insight-banner">
-          <strong>Modelin en yüksek 1X2 olasılığı (xG + İç/Dış Saha + Dixon-Coles):</strong> ${bestOutcome.label} <strong class="mono">%${bestOutcome.value.toFixed(1)}</strong>.
-          Tony Bloom prensibine göre <strong>${bl.primaryEdge.label}</strong> için iddaa/piyasa oranı <strong class="mono">${bl.targetOdd}</strong> ve üzerindeyse pozitif beklenen değer (+EV) oluşur.
-          En güvenli kombine seçeneği: <strong class="mono">${bl.safestPick.code} (%${bl.safestPick.prob.toFixed(1)})</strong>. Veri örneklemi <strong>${sampleLabel.toLowerCase()}</strong> (${sampleMatches} maç) düzeyindedir.
-        </div>
+
+        <!-- TAKIMLARIN DETAYLI PERFORMANS KIYASLAMASI -->
         <div class="sub-box" style="margin-top:12px;">
-          <strong>1. Takım performans verisi</strong>
-          <div class="twocol" style="margin-top:9px;">
-            <div>
-              <div style="color:var(--gold); font-weight:700;">${match.home}</div>
-              Oynanan: <span class="mono">${pred.hStats.p}</span> • Goller: <span class="mono">${pred.hStats.gf}-${pred.hStats.ga}</span><br/>
-              Maç başı attığı: <span class="mono">${rate(pred.hStats.gf, pred.hStats.p, 1.35)}</span> • Yediği: <span class="mono">${rate(pred.hStats.ga, pred.hStats.p, 1.25)}</span><br/>
-              Son form: <span class="mono">${formText(pred.hStats.last5)}</span>
-            </div>
-            <div>
-              <div style="color:var(--sky); font-weight:700;">${match.away}</div>
-              Oynanan: <span class="mono">${pred.aStats.p}</span> • Goller: <span class="mono">${pred.aStats.gf}-${pred.aStats.ga}</span><br/>
-              Maç başı attığı: <span class="mono">${rate(pred.aStats.gf, pred.aStats.p, 1.25)}</span> • Yediği: <span class="mono">${rate(pred.aStats.ga, pred.aStats.p, 1.30)}</span><br/>
-              Son form: <span class="mono">${formText(pred.aStats.last5)}</span>
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <strong>Takımların Maç Öncesi Performans Profili</strong>
+            <span class="mono" style="font-size:10.5px; color:var(--muted);">* Az maçta lig ortalamasına yumuşatılır</span>
           </div>
-        </div>
-        <div class="sub-box" style="margin-top:12px;">
-          <strong>2. Modelin gol beklentisini nasıl oluşturduğu</strong>
-          <div class="twocol" style="margin-top:9px;">
-            <div>
-              <strong style="color:var(--gold);">Ev sahibi • ${match.home}</strong><br/>
-              Hücum katsayısı (xG/xGOT/İç Saha): <span class="mono">${pred.hAtt.toFixed(2)}</span><br/>
-              Rakibin savunma zaafı: <span class="mono">${pred.aDef.toFixed(2)}</span><br/>
-              Saha avantajı dahil temel değer: <span class="mono">${pred.homeBaseLambda}</span><br/>
-              Form çarpanı: <span class="mono">${pred.hFormMult.toFixed(3)} (${fmtForm(pred.hFormScore)})</span><br/>
-              Nihai gol beklentisi: <span class="mono">${pred.lambda}</span>
+          <div class="twocol">
+            <div style="padding:8px 10px; background:var(--panel); border-radius:8px; border:1px solid var(--line-soft);">
+              <div style="color:var(--gold); font-weight:700; margin-bottom:4px;">${match.home} (İç Saha)</div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">Maç / Gol (AG-YG)</span><span class="mono">${pred.hStats.p} Maç • ${pred.hStats.gf}-${pred.hStats.ga}</span></div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">Maç Başı Atılan / Yenilen</span><span class="mono">${rate(pred.hStats.gf, pred.hStats.p, 1.35)} / ${rate(pred.hStats.ga, pred.hStats.p, 1.25)}</span></div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">İç Saha Hücum / Savunma</span><span class="mono">${pred.hStats.homeAttRate.toFixed(2)} / ${pred.hStats.homeDefRate.toFixed(2)}</span></div>
+              ${pred.hStats.avgXgFor !== null ? `<div class="bloom-metric-row"><span style="color:var(--muted);">Ort. xG / xGA (Sapma)</span><span class="mono">${pred.hStats.avgXgFor.toFixed(2)} / ${pred.hStats.avgXgAgainst.toFixed(2)} (${fmtSigned(pred.hStats.xgDiff)})</span></div>` : ""}
+              <div style="margin-top:6px; font-size:11px; color:var(--muted);">Son 5: <span class="mono" style="color:var(--txt);">${formText(pred.hStats.last5)}</span></div>
             </div>
-            <div>
-              <strong style="color:var(--sky);">Deplasman • ${match.away}</strong><br/>
-              Hücum katsayısı (xG/xGOT/Deplasman): <span class="mono">${pred.aAtt.toFixed(2)}</span><br/>
-              Rakibin savunma zaafı: <span class="mono">${pred.hDef.toFixed(2)}</span><br/>
-              Temel değer: <span class="mono">${pred.awayBaseLambda}</span><br/>
-              Form çarpanı: <span class="mono">${pred.aFormMult.toFixed(3)} (${fmtForm(pred.aFormScore)})</span><br/>
-              Nihai gol beklentisi: <span class="mono">${pred.mu}</span>
+            <div style="padding:8px 10px; background:var(--panel); border-radius:8px; border:1px solid var(--line-soft);">
+              <div style="color:var(--sky); font-weight:700; margin-bottom:4px;">${match.away} (Deplasman)</div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">Maç / Gol (AG-YG)</span><span class="mono">${pred.aStats.p} Maç • ${pred.aStats.gf}-${pred.aStats.ga}</span></div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">Maç Başı Atılan / Yenilen</span><span class="mono">${rate(pred.aStats.gf, pred.aStats.p, 1.25)} / ${rate(pred.aStats.ga, pred.aStats.p, 1.30)}</span></div>
+              <div class="bloom-metric-row"><span style="color:var(--muted);">Deplasman Hücum / Savunma</span><span class="mono">${pred.aStats.awayAttRate.toFixed(2)} / ${pred.aStats.awayDefRate.toFixed(2)}</span></div>
+              ${pred.aStats.avgXgFor !== null ? `<div class="bloom-metric-row"><span style="color:var(--muted);">Ort. xG / xGA (Sapma)</span><span class="mono">${pred.aStats.avgXgFor.toFixed(2)} / ${pred.aStats.avgXgAgainst.toFixed(2)} (${fmtSigned(pred.aStats.xgDiff)})</span></div>` : ""}
+              <div style="margin-top:6px; font-size:11px; color:var(--muted);">Son 5: <span class="mono" style="color:var(--txt);">${formText(pred.aStats.last5)}</span></div>
             </div>
-          </div>
-          <div style="margin-top:9px; color:var(--muted);">
-            Model tüm haftaları üstel zaman ağırlığıyla tarar; gollerin yanında Sofascore xG, xGOT ve Büyük Şans verilerini harmanlayarak şans faktörünü temizler.
-          </div>
-        </div>
-        <div class="sub-box" style="margin-top:12px;">
-          <strong>3. Olasılık motoru ve Tony Bloom yaklaşımı</strong><br/>
-          Motor, iki takımın zaman ağırlıklı xG ve saha katsayılarından ürettiği gol beklentilerini Dixon-Coles düşük skor düzeltmeli Poisson matrisine (0–8 gol) aktarır. Tony Bloom sütunu ise bu net olasılıkları adil orana (100 / olasılık) çevirir, xG regresyon sapmasını denetler ve yalnızca adil oranın %5 üzerinde fiyatlanan iddaa/piyasa seçeneklerinde kademeli pozisyon önerir.
-          <div style="margin-top:8px; color:var(--muted);">
-            * Yıldızlı maç başı gol değerleri, takım henüz maç oynamadıysa modelin kullandığı başlangıç varsayımlarıdır.
           </div>
         </div>
         ${buildRecordedSummaryHtml(match)}
@@ -3561,81 +3518,86 @@
       document.getElementById("resAwayGoals").value = res.ag ?? "";
       document.getElementById("resHtHome").value = res.htHg ?? "";
       document.getElementById("resHtAway").value = res.htAg ?? "";
+      document.querySelectorAll("#view-match input").forEach(el => el.classList.remove("filled-auto"));
       document.getElementById("sofascorePasteArea").value = "";
       document.getElementById("quickEntryInput").value = "";
       document.getElementById("parseStatusText").textContent = "Kırmızı kart boş gelirse 0 - 0 atanır.";
-      document.getElementById("statsInputsGrid").innerHTML = buildStatsInputsHtml(res.stats || {});
 
-      document.querySelectorAll("#view-match input").forEach(el => el.classList.remove("filled-auto"));
+      const existingStats = res.stats || {};
+      document.getElementById("statsInputsGrid").innerHTML = buildStatsInputsHtml(existingStats);
+
       switchSubView("match");
     }
 
     function saveCurrentMatchResult() {
       const leagueId = appState.activeLeague;
-      const matches = appState.matchesByLeague[leagueId] || [];
-      const match = matches.find(m => m.id === appState.selectedMatchId);
+      const match = (appState.matchesByLeague[leagueId] || []).find(m => m.id === appState.selectedMatchId);
       if (!match) return;
 
       const hgRaw = document.getElementById("resHomeGoals").value.trim();
       const agRaw = document.getElementById("resAwayGoals").value.trim();
       if (hgRaw === "" || agRaw === "") {
-        showToast("Lütfen MS Ev Gol ve MS Dep Gol değerlerini gir.");
+        showToast("Lütfen MS Ev Gol ve MS Dep Gol alanlarını doldur.");
         return;
       }
 
-      const htHgRaw = document.getElementById("resHtHome").value.trim();
-      const htAgRaw = document.getElementById("resHtAway").value.trim();
+      const htHomeRaw = document.getElementById("resHtHome").value.trim();
+      const htAwayRaw = document.getElementById("resHtAway").value.trim();
+
+      const stats = readStatsFromInputs();
+      if (!stats.red) {
+        stats.red = { h: "0", a: "0" };
+      } else {
+        if (stats.red.h === "") stats.red.h = "0";
+        if (stats.red.a === "") stats.red.a = "0";
+      }
 
       match.result = {
         hg: Number(hgRaw),
         ag: Number(agRaw),
-        htHg: htHgRaw === "" ? null : Number(htHgRaw),
-        htAg: htAgRaw === "" ? null : Number(htAgRaw),
-        stats: readStatsFromInputs()
+        htHg: htHomeRaw !== "" ? Number(htHomeRaw) : null,
+        htAg: htAwayRaw !== "" ? Number(htAwayRaw) : null,
+        stats
       };
 
       saveState();
-      renderFixtures();
       openMatchDetail(match.id);
-      showToast(`${match.home} ${match.result.hg}-${match.result.ag} ${match.away} kaydedildi.`);
+      renderFixtures();
+      showToast("Maç sonucu ve istatistikler kaydedildi.");
     }
 
     function clearCurrentMatchResult() {
       const leagueId = appState.activeLeague;
-      const matches = appState.matchesByLeague[leagueId] || [];
-      const match = matches.find(m => m.id === appState.selectedMatchId);
+      const match = (appState.matchesByLeague[leagueId] || []).find(m => m.id === appState.selectedMatchId);
       if (!match) return;
-
       match.result = null;
       saveState();
-      renderFixtures();
       openMatchDetail(match.id);
-      showToast("Maç sonucu sıfırlandı.");
+      renderFixtures();
+      showToast("Maç kaydı sıfırlandı.");
     }
 
     function renderStandingsTable() {
-      const rows = computeStandings(appState.activeLeague);
+      const leagueId = appState.activeLeague;
+      const rows = computeStandings(leagueId);
       const tbody = document.querySelector("#standingsTable tbody");
       if (!tbody) return;
 
-      tbody.innerHTML = rows.map((r, idx) => {
-        const formText = r.last5.length ? r.last5.join(" ") : "-";
-        return `
-          <tr>
-            <td class="mono">${idx + 1}</td>
-            <td><strong>${r.team}</strong></td>
-            <td class="mono">${r.p}</td>
-            <td class="mono">${r.w}</td>
-            <td class="mono">${r.d}</td>
-            <td class="mono">${r.l}</td>
-            <td class="mono">${r.gf}</td>
-            <td class="mono">${r.ga}</td>
-            <td class="mono">${r.gd > 0 ? "+" + r.gd : r.gd}</td>
-            <td class="mono" style="color:var(--gold-bright); font-weight:700;">${r.pts}</td>
-            <td class="mono">${formText}</td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td class="mono">${idx + 1}</td>
+          <td><strong>${r.team}</strong></td>
+          <td class="mono">${r.p}</td>
+          <td class="mono">${r.w}</td>
+          <td class="mono">${r.d}</td>
+          <td class="mono">${r.l}</td>
+          <td class="mono">${r.gf}</td>
+          <td class="mono">${r.ga}</td>
+          <td class="mono">${r.gd > 0 ? "+" + r.gd : r.gd}</td>
+          <td class="mono" style="color:var(--gold-bright); font-weight:700;">${r.pts}</td>
+          <td><div class="form-dots" style="margin-top:0;">${renderFormDots(r.last5)}</div></td>
+        </tr>
+      `).join("");
     }
 
     function renderAll() {
@@ -3644,9 +3606,9 @@
     }
 
     /* =========================================================================
-       5. YEDEKLEME & HTML DIŞA AKTARIM
+       5. JSON YEDEK & INDEX.HTML DIŞA AKTARIM
        ========================================================================= */
-    function downloadFile(filename, content, mimeType) {
+    function downloadTextFile(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -3654,34 +3616,51 @@
       a.download = filename;
       document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
+      a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function exportStandAloneHtml() {
-      const currentSnapshot = JSON.stringify(appState);
-      let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      docHtml = docHtml.replace(
-        /function createInitialState\(\) \{[\s\S]*?\n    \}/,
-        `function createInitialState() {\n      return ${currentSnapshot};\n    }`
+    function exportJsonBackup() {
+      const payload = JSON.stringify(appState, null, 2);
+      downloadTextFile("lionsway-2026-27-yedek.json", payload, "application/json;charset=utf-8");
+      showToast("JSON yedeği indirildi.");
+    }
+
+    function exportStandaloneHtml() {
+      const serialized = JSON.stringify(appState);
+      const currentDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const updatedDoc = currentDoc.replace(
+        /function createInitialState\(\)\s*\{[\s\S]*?return\s*\{[\s\S]*?\};\s*\}/,
+        `function createInitialState() {\n      return ${serialized};\n    }`
       );
-      downloadFile("index.html", docHtml, "text/html;charset=utf-8");
-      showToast("Güncel index.html indirildi.");
+      downloadTextFile("index.html", updatedDoc, "text/html;charset=utf-8");
+      showToast("Güncel verilerle index.html indirildi.");
     }
 
     /* =========================================================================
-       6. OLAY DİNLEYİCİLERİ & BAŞLATMA
+       6. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
        ========================================================================= */
     function bindEvents() {
-      document.getElementById("brandHomeBtn").addEventListener("click", () => showEntryScreen("lion"));
-      document.getElementById("lionTriggerBtn").addEventListener("click", () => showEntryScreen("leagues"));
-      document.getElementById("entryCtaBtn").addEventListener("click", () => showEntryScreen("leagues"));
-      document.getElementById("backToLionBtn").addEventListener("click", () => showEntryScreen("lion"));
-      document.getElementById("openLeagueSwitchBtn").addEventListener("click", () => showEntryScreen("leagues"));
+      document.getElementById("lionTriggerBtn").addEventListener("click", () => {
+        showEntryScreen("leagues");
+      });
+
+      document.getElementById("entryCtaBtn").addEventListener("click", () => {
+        showEntryScreen("leagues");
+      });
+
+      document.getElementById("backToLionBtn").addEventListener("click", () => {
+        showEntryScreen("lion");
+      });
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+        showEntryScreen("lion");
+      });
 
       document.querySelectorAll("[data-select-league]").forEach(card => {
         card.addEventListener("click", () => {
-          selectLeagueAndOpen(card.getAttribute("data-select-league"));
+          const lid = card.getAttribute("data-select-league");
+          selectLeagueAndOpen(lid);
         });
       });
 
@@ -3690,15 +3669,24 @@
           const nav = btn.getAttribute("data-nav");
           if (nav === "leagues") {
             showEntryScreen("leagues");
-          } else {
-            document.getElementById("entryScreen").classList.add("hidden");
-            document.getElementById("mainWorkspace").classList.remove("hidden");
-            switchSubView(nav);
+            return;
           }
+          document.getElementById("entryScreen").classList.add("hidden");
+          document.getElementById("mainWorkspace").classList.remove("hidden");
+          switchSubView(nav);
         });
       });
 
-      document.getElementById("saveManualFixturesBtn").addEventListener("click", saveManualFixtures);
+      document.getElementById("openLeagueSwitchBtn").addEventListener("click", () => {
+        showEntryScreen("leagues");
+      });
+
+      document.getElementById("weekSelect").addEventListener("change", e => {
+        const lid = appState.activeLeague;
+        appState.activeWeek[lid] = Number(e.target.value) || 1;
+        saveState();
+        renderFixtures();
+      });
 
       document.getElementById("prevWeekBtn").addEventListener("click", () => {
         const lid = appState.activeLeague;
@@ -3721,11 +3709,12 @@
         }
       });
 
-      document.getElementById("weekSelect").addEventListener("change", e => {
-        const lid = appState.activeLeague;
-        appState.activeWeek[lid] = Number(e.target.value) || 1;
-        saveState();
-        renderFixtures();
+      document.getElementById("saveManualFixturesBtn").addEventListener("click", saveManualFixtures);
+
+      document.getElementById("fixturesContainer").addEventListener("click", e => {
+        const row = e.target.closest("[data-match-id]");
+        if (!row) return;
+        openMatchDetail(row.getAttribute("data-match-id"));
       });
 
       document.querySelectorAll("#fixtureFilterTabs .chip-btn").forEach(btn => {
@@ -3748,10 +3737,12 @@
         renderFixtures();
       });
 
-      document.getElementById("applySmartPasteBtn").addEventListener("click", applySmartPaste);
-      document.getElementById("sofascorePasteArea").addEventListener("paste", () => {
-        setTimeout(applySmartPaste, 30);
+      const pasteArea = document.getElementById("sofascorePasteArea");
+      pasteArea.addEventListener("paste", () => {
+        setTimeout(() => applySmartPaste(), 30);
       });
+
+      document.getElementById("applySmartPasteBtn").addEventListener("click", applySmartPaste);
 
       document.getElementById("applyQuickEntryBtn").addEventListener("click", applyQuickEntry);
       document.getElementById("quickEntryInput").addEventListener("keydown", e => {
@@ -3762,18 +3753,15 @@
       });
 
       document.getElementById("clearPasteBtn").addEventListener("click", () => {
-        document.getElementById("sofascorePasteArea").value = "";
-        document.getElementById("quickEntryInput").value = "";
-        document.getElementById("parseStatusText").textContent = "Metin temizlendi.";
+        pasteArea.value = "";
+        document.getElementById("parseStatusText").textContent = "Metin alanı temizlendi.";
       });
 
       document.getElementById("saveMatchResultBtn").addEventListener("click", saveCurrentMatchResult);
       document.getElementById("clearMatchResultBtn").addEventListener("click", clearCurrentMatchResult);
 
-      document.getElementById("exportJsonBtn").addEventListener("click", () => {
-        downloadFile("lionsway_2026_27_yedek.json", JSON.stringify(appState, null, 2), "application/json");
-        showToast("JSON yedeği indirildi.");
-      });
+      document.getElementById("exportJsonBtn").addEventListener("click", exportJsonBackup);
+      document.getElementById("exportHtmlBtn").addEventListener("click", exportStandaloneHtml);
 
       document.getElementById("importJsonInput").addEventListener("change", e => {
         const file = e.target.files && e.target.files[0];
@@ -3782,7 +3770,7 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || "{}"));
-            if (!parsed.matchesByLeague) throw new Error("Geçersiz JSON");
+            if (!parsed.matchesByLeague) throw new Error("Geçersiz yedek");
             appState = parsed;
             saveState();
             renderAll();
@@ -3794,13 +3782,11 @@
         reader.readAsText(file);
       });
 
-      document.getElementById("exportHtmlBtn").addEventListener("click", exportStandAloneHtml);
-
       document.getElementById("resetSeasonBtn").addEventListener("click", () => {
         appState = createInitialState();
         saveState();
         renderAll();
-        showToast("Sezon varsayılan 2026–27 verilerine döndürüldü.");
+        showToast("Sezon verileri varsayılana sıfırlandı.");
       });
     }
 
